@@ -1,5 +1,7 @@
 package io.packline.util;
 
+import io.packline.interfaces.ListDisplay;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -7,7 +9,6 @@ import java.text.DecimalFormat;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Scanner;
-import java.util.function.Function;
 
 public class InputHandler {
 
@@ -22,7 +23,7 @@ public class InputHandler {
     private static final Scanner consoleScanner = new Scanner(System.in);
     private static BufferedReader debugReader = null;
     private static int stepCounter = 0;
-    private static DecimalFormat df = new DecimalFormat("0.00");
+    private static final DecimalFormat df = new DecimalFormat("0.00");
 
     static {
         if (DEBUG) {
@@ -120,9 +121,9 @@ public class InputHandler {
     }
 
     // Prints a numbered list; returns null if the user enters 0 (cancel).
-    public static <T> T selectFromList(List<T> items, String prompt, Function<T, String> label) {
+    public static <T extends ListDisplay> T selectFromList(List<T> items, String prompt) {
         for (int i = 0; i < items.size(); i++) {
-            System.out.println("[" + (i + 1) + "] " + label.apply(items.get(i)));
+            System.out.println("[" + (i + 1) + "] " + items.get(i).getLabel());
         }
         System.out.println("[0] Cancel");
         System.out.println(prompt);

@@ -53,4 +53,9 @@ public class BackpackingTrip extends Trip {
         return TripType.BACKPACKING;
     }
 
+    @Override
+    public String getLabel() {
+        return name + " (" + tripDate + ")";
+    }
+
 }

@@ -2,7 +2,9 @@ package io.packline.menu;
 
 import io.packline.enums.AlertType;
 import io.packline.interfaces.IMenu;
+import io.packline.model.Trip;
 import io.packline.service.AlertService;
+import io.packline.service.TripService;
 import io.packline.util.InputHandler;
 import org.springframework.stereotype.Component;
 
@@ -10,9 +12,11 @@ import org.springframework.stereotype.Component;
 public class AlertsMenu implements IMenu {
 
     private final AlertService alertService;
+    private final TripService tripService;
 
-    public AlertsMenu(AlertService alertService) {
+    public AlertsMenu(AlertService alertService,  TripService tripService) {
         this.alertService = alertService;
+        this.tripService = tripService;
     }
 
     @Override
@@ -33,7 +37,10 @@ public class AlertsMenu implements IMenu {
     }
 
     public void checkSingleTrip() {
-        //TODO: add code here
+        Trip trip = tripService.listTripsAndSelect();
+        if (trip != null) {
+
+        }
     }
 
     public void filterByAlertType(AlertType alertType) {

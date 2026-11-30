@@ -54,4 +54,9 @@ public class DayHike extends Trip {
         return TripType.DAY_HIKE;
     }
 
+    @Override
+    public String getLabel() {
+        return name + " (" + tripDate + ")";
+    }
+
 }

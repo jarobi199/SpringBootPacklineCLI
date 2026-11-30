@@ -9,14 +9,17 @@ public class MainMenu implements IMenu {
 
     private final AuthenticateMenu authenticateMenu;
     private final SettingsMenu settingsMenu;
+    private final AlertsMenu alertsMenu;
     private final GoodbyeMenu goodbyeMenu;
 
     public MainMenu(AuthenticateMenu authenticateMenu,
                     SettingsMenu settingsMenu,
+                    AlertsMenu alertsMenu,
                     GoodbyeMenu goodbyeMenu) {
         this.authenticateMenu = authenticateMenu;
         this.settingsMenu = settingsMenu;
         this.goodbyeMenu = goodbyeMenu;
+        this.alertsMenu = alertsMenu;
     }
 
     public void show() {
@@ -32,6 +35,7 @@ public class MainMenu implements IMenu {
             printOptions();
             choice = InputHandler.getIntegerInput();
             menu = switch (choice) {
+                case 5 -> alertsMenu;
                 case 6 -> settingsMenu;
                 case 0 -> goodbyeMenu;
                default -> throw new IllegalStateException("Unexpected value: " + choice);
