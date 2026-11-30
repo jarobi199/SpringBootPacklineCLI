@@ -5,7 +5,9 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.text.DecimalFormat;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Scanner;
+import java.util.function.Function;
 
 public class InputHandler {
 
@@ -115,6 +117,26 @@ public class InputHandler {
 
     public static boolean getBooleanInput() {
         return "Y".equalsIgnoreCase(nextLine());
+    }
+
+    // Prints a numbered list; returns null if the user enters 0 (cancel).
+    public static <T> T selectFromList(List<T> items, String prompt, Function<T, String> label) {
+        for (int i = 0; i < items.size(); i++) {
+            System.out.println("[" + (i + 1) + "] " + label.apply(items.get(i)));
+        }
+        System.out.println("[0] Cancel");
+        System.out.println(prompt);
+
+        while (true) {
+            int choice = getIntegerInput();
+            if (choice == 0) {
+                return null;
+            }
+            if (choice >= 1 && choice <= items.size()) {
+                return items.get(choice - 1);
+            }
+            System.out.println("Invalid selection. Enter a number from the list, or 0 to cancel:");
+        }
     }
 
     public static void closeInput() {
