@@ -132,14 +132,14 @@ public abstract class Trip  {
         return categories;
     }
 
-    public int getTotalPackWeightGrams() {
+    public int getTotalPackedWeightGrams() {
         return packingList.stream()
             .mapToInt(e -> e.weightGrams() * e.quantity())
             .sum();
     }
 
-    //Total weight excludes consumables (food, fuel, water)
-    public int getTotalPackedWeightGrams() {
+    //Total base weight excludes consumables (food, fuel, water)
+    public int getTotalBaseWeightGrams() {
         return packingList.stream()
             .filter(e -> !e.isConsumable())
             .mapToInt(e -> e.weightGrams() * e.quantity())
