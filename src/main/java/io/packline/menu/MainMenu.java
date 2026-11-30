@@ -2,18 +2,22 @@ package io.packline.menu;
 
 import io.packline.interfaces.IMenu;
 import io.packline.util.InputHandler;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
 public class MainMenu implements IMenu {
 
-    @Autowired
-    private AuthenticateMenu authenticateMenu;
-    @Autowired
-    private SettingsMenu settingsMenu;
-    @Autowired
-    private GoodbyeMenu goodbyeMenu;
+    private final AuthenticateMenu authenticateMenu;
+    private final SettingsMenu settingsMenu;
+    private final GoodbyeMenu goodbyeMenu;
+
+    public MainMenu(AuthenticateMenu authenticateMenu,
+                    SettingsMenu settingsMenu,
+                    GoodbyeMenu goodbyeMenu) {
+        this.authenticateMenu = authenticateMenu;
+        this.settingsMenu = settingsMenu;
+        this.goodbyeMenu = goodbyeMenu;
+    }
 
     public void show() {
         int choice = 0;

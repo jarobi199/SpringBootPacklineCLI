@@ -1,0 +1,10 @@
+package io.packline.alert;
+
+import io.packline.model.Trip;
+
+import java.util.Optional;
+
+public interface AlertStrategy {
+    boolean supports(Trip trip);
+    Optional<AlertResult> evaluate(Trip trip);
+}

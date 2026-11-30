@@ -5,14 +5,16 @@ import io.packline.enums.Role;
 import io.packline.interfaces.IMenu;
 import io.packline.service.UserService;
 import io.packline.util.InputHandler;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
 public class SettingsMenu implements IMenu {
 
-    @Autowired
-    private UserService userService;
+    private final UserService userService;
+
+    public SettingsMenu(UserService userService) {
+        this.userService = userService;
+    }
 
     @Override
     public void show() {
