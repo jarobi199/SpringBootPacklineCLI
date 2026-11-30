@@ -32,6 +32,14 @@ public class AlertService {
         displayAlertResults(results);
     }
 
+    public void displayAlerts(List<Trip> trips, AlertType alertType) {
+        List<AlertResult> results = alertManager.evaluate(trips);
+        if(alertType != null) {
+            results = results.stream().filter(result -> result.alertType().equals(alertType)).toList();
+        }
+        displayAlertResults(results);
+    }
+
     private void displayAlertResults(List<AlertResult> alertResults) {
         if(alertResults.isEmpty()) {
             System.out.println("No alerts found.\n");

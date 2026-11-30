@@ -8,6 +8,8 @@ import io.packline.service.TripService;
 import io.packline.util.InputHandler;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 public class AlertsMenu implements IMenu {
 
@@ -39,7 +41,7 @@ public class AlertsMenu implements IMenu {
     public void checkSingleTrip() {
         Trip trip = tripService.listTripsAndSelect();
         if (trip != null) {
-
+            alertService.displayAlerts(List.of(trip), null);
         }
     }
 
