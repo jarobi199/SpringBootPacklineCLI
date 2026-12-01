@@ -1,5 +1,8 @@
 package io.packline.service;
 
+import io.github.kusoroadeolu.clique.Clique;
+import io.github.kusoroadeolu.clique.components.Table;
+import io.github.kusoroadeolu.clique.configuration.TableType;
 import io.packline.authentication.SessionContext;
 import io.packline.enums.TrailDifficulty;
 import io.packline.enums.TripStatus;
@@ -27,7 +30,30 @@ public class TripService {
     }
 
     public void displayAllTrips() {
-        
+      List<Trip> trips = tripRepository.findByUserId(SessionContext.getUser().getId());
+      if (trips.isEmpty()) {
+          System.out.println("No trips found");
+      }
+      else
+      {
+          displayTrips(trips);
+      }
+    }
+
+    public void displayTrips(List<Trip> trips) {
+        System.out.println("| LIST OF TRIPS |");
+        Table tripTable = Clique.table(TableType.BOX_DRAW)
+                .headers(
+                        "[*blue, bold]NAME[/]",
+                        "[*blue, bold]TRAILHEAD[/]",
+                        "[*blue, bold]TYPE[/]",
+                        "[*blue, bold]DATE[/]",
+                        "[*blue, bold]DISTANCE (KM)[/]",
+                        "[*blue, bold]STATUS[/]"
+                );
+        trips.forEach(trip -> tripTable.row(trip.getName(), trip.getTrailhead(), trip.getTripType().name(),
+                trip.getTripDate().toString(), String.valueOf(trip.getDistanceKm()), trip.getStatus().name()));
+        tripTable.render();
     }
 
     public void addDayHike(String name, String trailhead, LocalDate tripDate, double distance, int elevation, String notes,  int estimatedHours, TrailDifficulty trailDifficulty) {
