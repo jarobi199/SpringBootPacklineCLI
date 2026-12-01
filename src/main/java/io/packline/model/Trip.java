@@ -31,7 +31,7 @@ public abstract class Trip implements ListDisplay {
         //No argument constructor
     }
 
-    public Trip(String userId, String name, String trailhead, LocalDate tripDate, double distanceKm, int elevationGainM, TripStatus status, String notes, List<PackingEntry> packingList) {
+    public Trip(String userId, String name, String trailhead, LocalDate tripDate, double distanceKm, int elevationGainM, TripStatus status, String notes) {
         this.userId = userId;
         this.name = name;
         this.trailhead = trailhead;
@@ -40,7 +40,6 @@ public abstract class Trip implements ListDisplay {
         this.elevationGainM = elevationGainM;
         this.status = status;
         this.notes = notes;
-        this.packingList = packingList;
     }
 
     public String getId() {

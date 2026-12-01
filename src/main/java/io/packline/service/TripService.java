@@ -1,12 +1,16 @@
 package io.packline.service;
 
 import io.packline.authentication.SessionContext;
+import io.packline.enums.TrailDifficulty;
 import io.packline.enums.TripStatus;
+import io.packline.model.BackpackingTrip;
+import io.packline.model.DayHike;
 import io.packline.model.Trip;
 import io.packline.repository.TripRepository;
 import io.packline.util.InputHandler;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -22,6 +26,34 @@ public class TripService {
         return tripRepository.findByUserIdAndStatus(userId, status);
     }
 
+    public void displayAllTrips() {
+        
+    }
+
+    public void addDayHike(String name, String trailhead, LocalDate tripDate, double distance, int elevation, String notes,  int estimatedHours, TrailDifficulty trailDifficulty) {
+        if(validateTrip(tripDate, distance, 1)) {
+            DayHike dayHike = new DayHike(SessionContext.getUser().getId(), name, trailhead, tripDate, distance, elevation, TripStatus.PLANNED, notes, estimatedHours, trailDifficulty);
+            tripRepository.save(dayHike);
+            System.out.println("The daily hike trip has been added successfully!");
+        }
+        else
+        {
+            System.out.println("The daily hike trip is invalid and could not be added.");
+        }
+    }
+
+    public void addBackpacking(String name, String trailhead, LocalDate tripDate, double distance, int elevation, String notes, int nights) {
+        if(validateTrip(tripDate, distance, nights)) {
+            BackpackingTrip backpackingTrip = new BackpackingTrip(SessionContext.getUser().getId(), name, trailhead, tripDate, distance, elevation, TripStatus.PLANNED, notes, nights);
+            tripRepository.save(backpackingTrip);
+            System.out.println("The backpacking trip has been added successfully!");
+        }
+        else
+        {
+            System.out.println("The backpacking trip is invalid and could not be added.");
+        }
+    }
+
     public Trip listTripsAndSelect() {
         Trip trip = null;
         List<Trip> trips = tripRepository.findByUserIdAndStatus(SessionContext.getUser().getId(), TripStatus.PLANNED);
@@ -34,6 +66,10 @@ public class TripService {
         }
 
         return trip;
+    }
+
+    private boolean validateTrip(LocalDate date, double distance, int nights) {
+        return (date.isAfter(LocalDate.now().minusDays(1))) && (distance > 0) && (nights >= 1);
     }
 
 }

@@ -15,10 +15,9 @@ public class BackpackingTrip extends Trip {
         //No argument constructor
     }
 
-    public BackpackingTrip(String userId, String name, String trailhead, LocalDate tripDate, double distanceKm, int elevationGainM, TripStatus status, String notes, List<PackingEntry> packingList, int nights, List<ResupplyPoint> resupplyPoints) {
-        super(userId, name, trailhead, tripDate, distanceKm, elevationGainM, status, notes, packingList);
+    public BackpackingTrip(String userId, String name, String trailhead, LocalDate tripDate, double distanceKm, int elevationGainM, TripStatus status, String notes,  int nights) {
+        super(userId, name, trailhead, tripDate, distanceKm, elevationGainM, status, notes);
         this.nights = nights;
-        this.resupplyPoints = resupplyPoints;
     }
 
     private static final Set<GearCategory> REQUIRED = Collections.unmodifiableSet(

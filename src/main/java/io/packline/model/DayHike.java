@@ -8,7 +8,6 @@ import io.packline.enums.TripType;
 import java.time.LocalDate;
 import java.util.Collections;
 import java.util.EnumSet;
-import java.util.List;
 import java.util.Set;
 
 public class DayHike extends Trip {
@@ -19,8 +18,8 @@ public class DayHike extends Trip {
         //No argument constructor
     }
 
-    public DayHike(String userId, String name, String trailhead, LocalDate tripDate, double distanceKm, int elevationGainM, TripStatus status, String notes, List<PackingEntry> packingList, int estimatedHours, TrailDifficulty trailDifficulty) {
-        super(userId, name, trailhead, tripDate, distanceKm, elevationGainM, status, notes, packingList);
+    public DayHike(String userId, String name, String trailhead, LocalDate tripDate, double distanceKm, int elevationGainM, TripStatus status, String notes, int estimatedHours, TrailDifficulty trailDifficulty) {
+        super(userId, name, trailhead, tripDate, distanceKm, elevationGainM, status, notes);
         this.estimatedHours = estimatedHours;
         this.trailDifficulty = trailDifficulty;
     }
