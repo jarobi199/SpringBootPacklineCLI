@@ -109,4 +109,8 @@ public class TripService {
         return (date.isAfter(LocalDate.now().minusDays(1))) && (distance > 0) && (nights >= 1);
     }
 
+    public void completeOrCancel(Trip trip, TripStatus tripStatus) {
+        trip.setStatus(tripStatus);
+        tripRepository.save(trip);
+    }
 }

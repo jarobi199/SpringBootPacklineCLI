@@ -1,8 +1,10 @@
 package io.packline.menu;
 
 import io.packline.enums.TrailDifficulty;
+import io.packline.enums.TripStatus;
 import io.packline.enums.TripType;
 import io.packline.interfaces.IMenu;
+import io.packline.model.Trip;
 import io.packline.service.TripService;
 import io.packline.util.InputHandler;
 import org.springframework.stereotype.Component;
@@ -28,9 +30,27 @@ public class TripsMenu implements IMenu {
                 case 1 -> listAllTrips();
                 case 2 -> listUpcomingTrips();
                 case 3 -> planTrip();
+                case 8 -> completeCancelTrip();
             }
         }
         while (choice != 0);
+    }
+
+    public void completeCancelTrip() {
+        Trip trip = tripService.listTripsAndSelect();
+        if (trip != null) {
+            System.out.println("[1] Complete trip");
+            System.out.println("[2] Cancel trip");
+            int choice = InputHandler.getIntegerInput();
+
+            System.out.println("Are you sure you want to execute this action? (Y/N):");
+            boolean answer = InputHandler.getBooleanInput();
+            if (answer) {
+                TripStatus tripStatus = (choice ==1) ? TripStatus.COMPLETED : TripStatus.CANCELLED;
+                tripService.completeOrCancel(trip, tripStatus);
+                System.out.println("The trip status has been changed to " + tripStatus + ".");
+            }
+        }
     }
 
     public void planTrip() {
