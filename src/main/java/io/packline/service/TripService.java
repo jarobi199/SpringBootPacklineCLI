@@ -29,6 +29,17 @@ public class TripService {
         return tripRepository.findByUserIdAndStatus(userId, status);
     }
 
+    public void listUpcomingTrips() {
+        List<Trip> trips = tripRepository.findByUserId(SessionContext.getUser().getId()).stream().filter(Trip::isUpcoming).toList();
+        if (trips.isEmpty()) {
+            System.out.println("No trips found");
+        }
+        else
+        {
+            displayTrips(trips);
+        }
+    }
+
     public void displayAllTrips() {
       List<Trip> trips = tripRepository.findByUserId(SessionContext.getUser().getId());
       if (trips.isEmpty()) {

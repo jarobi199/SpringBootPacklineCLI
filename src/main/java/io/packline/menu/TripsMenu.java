@@ -26,6 +26,7 @@ public class TripsMenu implements IMenu {
             choice = InputHandler.getIntegerInput();
             switch (choice) {
                 case 1 -> listAllTrips();
+                case 2 -> listUpcomingTrips();
                 case 3 -> planTrip();
             }
         }
@@ -64,6 +65,10 @@ public class TripsMenu implements IMenu {
                 tripService.addBackpacking(name, trailhead, tripDate, distance, elevation, notes, nights);
             }
         }
+    }
+
+    public void listUpcomingTrips() {
+        tripService.listUpcomingTrips();
     }
 
     public void listAllTrips() {
