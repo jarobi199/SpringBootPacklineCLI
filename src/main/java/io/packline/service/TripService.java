@@ -3,6 +3,7 @@ package io.packline.service;
 import io.github.kusoroadeolu.clique.Clique;
 import io.github.kusoroadeolu.clique.components.Table;
 import io.github.kusoroadeolu.clique.configuration.TableType;
+import io.packline.alert.AlertManager;
 import io.packline.authentication.SessionContext;
 import io.packline.enums.TrailDifficulty;
 import io.packline.enums.TripStatus;
@@ -14,6 +15,8 @@ import io.packline.util.InputHandler;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.Comparator;
 import java.util.List;
 
 @Service
@@ -30,13 +33,31 @@ public class TripService {
     }
 
     public void listUpcomingTrips() {
-        List<Trip> trips = tripRepository.findByUserId(SessionContext.getUser().getId()).stream().filter(Trip::isUpcoming).toList();
+        List<Trip> trips = tripRepository.findByUserId(SessionContext.getUser().getId()).stream().filter(Trip::isUpcoming)
+                .sorted(Comparator.comparing(Trip::getTripDate)).toList();
         if (trips.isEmpty()) {
             System.out.println("No trips found");
         }
         else
         {
-            displayTrips(trips);
+            System.out.println("| UPCOMING TRIPS |");
+            Table tripTable = Clique.table(TableType.BOX_DRAW)
+                    .headers(
+                            "[*blue, bold]NAME[/]",
+                            "[*blue, bold]TRAILHEAD[/]",
+                            "[*blue, bold]TYPE[/]",
+                            "[*blue, bold]DATE[/]",
+                            "[*blue, bold]DISTANCE (KM)[/]",
+                            "[*blue, bold]STATUS[/]",
+                            "[*blue, bold]DAYS UNTIL TRIP[/]",
+                            "[*blue, bold]PACKING PROGRESS[/]"
+                    );
+            trips.forEach(trip -> {
+                String packingMessage = trip.getNumberOfRequiredGearPacked() + " of " +  trip.getRequiredGearCategories().size() + " gear items packed.";
+                long daysUntilTrip = ChronoUnit.DAYS.between(LocalDate.now(), trip.getTripDate());
+                tripTable.row(trip.getName(), trip.getTrailhead(), trip.getTripType().name(), trip.getTripDate().toString(), String.valueOf(trip.getDistanceKm()), trip.getStatus().name(), String.valueOf(daysUntilTrip), packingMessage);
+            });
+            tripTable.render();
         }
     }
 
@@ -60,10 +81,13 @@ public class TripService {
                         "[*blue, bold]TYPE[/]",
                         "[*blue, bold]DATE[/]",
                         "[*blue, bold]DISTANCE (KM)[/]",
-                        "[*blue, bold]STATUS[/]"
+                        "[*blue, bold]STATUS[/]",
+                        "[*blue, bold]ALERT[/]"
                 );
-        trips.forEach(trip -> tripTable.row(trip.getName(), trip.getTrailhead(), trip.getTripType().name(),
-                trip.getTripDate().toString(), String.valueOf(trip.getDistanceKm()), trip.getStatus().name()));
+        trips.forEach(trip -> {
+            String alertMessage = LocalDate.now().isAfter(trip.getTripDate()) ? AlertManager.showWarning("The planned hiking date has already passed! Mark this trip as complete or canceled.") : "";
+            tripTable.row(trip.getName(), trip.getTrailhead(), trip.getTripType().name(), trip.getTripDate().toString(), String.valueOf(trip.getDistanceKm()), trip.getStatus().name(), alertMessage);
+        });
         tripTable.render();
     }
 

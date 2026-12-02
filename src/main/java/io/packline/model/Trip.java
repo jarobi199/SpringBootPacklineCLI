@@ -146,10 +146,6 @@ public abstract class Trip implements ListDisplay {
             .sum();
     }
 
-    public abstract Set<GearCategory> getRequiredGearCategories();
-
-    public abstract TripType getTripType();
-
     public String getDetails() {
         return "Name: " + name + "\n" +
                 "Trailhead: " + trailhead + "\n" +
@@ -158,5 +154,25 @@ public abstract class Trip implements ListDisplay {
                 "Elevation Gain (m): " + elevationGainM + "\n" +
                 "Status: " + status + "\n" +
                 "Notes: " + notes;
+    }
+
+    public abstract Set<GearCategory> getRequiredGearCategories();
+
+    public abstract TripType getTripType();
+
+    public int getNumberOfRequiredGearPacked() {
+        int total = 0;
+        if(!packingList.isEmpty()) {
+            for(GearCategory gearCategory: getRequiredGearCategories()) {
+                for(PackingEntry packingEntry: packingList) {
+                    if(packingEntry.gearCategory().equals(gearCategory) && packingEntry.packed()) {
+                        total++;
+                        break;
+                    }
+                }
+            }
+        }
+
+        return total;
     }
 }
