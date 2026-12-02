@@ -160,19 +160,4 @@ public abstract class Trip implements ListDisplay {
 
     public abstract TripType getTripType();
 
-    public int getNumberOfRequiredGearPacked() {
-        int total = 0;
-        if(!packingList.isEmpty()) {
-            for(GearCategory gearCategory: getRequiredGearCategories()) {
-                for(PackingEntry packingEntry: packingList) {
-                    if(packingEntry.gearCategory().equals(gearCategory) && packingEntry.packed()) {
-                        total++;
-                        break;
-                    }
-                }
-            }
-        }
-
-        return total;
-    }
 }

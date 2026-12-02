@@ -60,7 +60,13 @@ public class BackpackingTrip extends Trip {
     @Override
     public String getDetails() {
         return super.getDetails() +
-                "Number of nights: " + nights + "\n";
+                "Number of nights: " + nights + "\n" +
+                ((resupplyPoints.isEmpty()) ? "" :  "\nRESUPPLY POINTS: " + "\n" + displayResupplyPoints());
+    }
+
+    private String displayResupplyPoints() {
+        //TODO: Add code here
+        return null;
     }
 
 }

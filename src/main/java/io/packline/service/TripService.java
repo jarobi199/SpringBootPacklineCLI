@@ -55,7 +55,7 @@ public class TripService {
                             "[*blue, bold]PACKING PROGRESS[/]"
                     );
             trips.forEach(trip -> {
-                String packingMessage = trip.getNumberOfRequiredGearPacked() + " of " +  trip.getRequiredGearCategories().size() + " gear items packed.";
+                String packingMessage = trip.getPackingListCategories().size() + " of " +  trip.getRequiredGearCategories().size() + " gear items packed.";
                 long daysUntilTrip = ChronoUnit.DAYS.between(LocalDate.now(), trip.getTripDate());
                 tripTable.row(trip.getName(), trip.getTrailhead(), trip.getTripType().name(), trip.getTripDate().toString(), String.valueOf(trip.getDistanceKm()), trip.getStatus().name(), String.valueOf(daysUntilTrip), packingMessage);
             });
@@ -158,6 +158,8 @@ public class TripService {
     public void addResupplyPoint(BackpackingTrip backpackingTrip, String name, double distance, String notes) {
         ResupplyPoint resupplyPoint = new ResupplyPoint(name, distance, notes);
         backpackingTrip.getResupplyPoints().add(resupplyPoint);
+        backpackingTrip.setResupplyPoints(
+                backpackingTrip.getResupplyPoints().stream().sorted(Comparator.comparing(ResupplyPoint::kmFromTrailhead)).toList());
         tripRepository.save(backpackingTrip);
     }
 
@@ -177,5 +179,6 @@ public class TripService {
 
     public void removeResupplyPoint(BackpackingTrip backpackingTrip,  ResupplyPoint resupplyPoint) {
         backpackingTrip.getResupplyPoints().remove(resupplyPoint);
+        tripRepository.save(backpackingTrip);
     }
 }
