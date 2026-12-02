@@ -57,4 +57,10 @@ public class BackpackingTrip extends Trip {
         return name + " (" + tripDate + ")";
     }
 
+    @Override
+    public String getDetails() {
+        return super.getDetails() +
+                "Number of nights: " + nights + "\n";
+    }
+
 }

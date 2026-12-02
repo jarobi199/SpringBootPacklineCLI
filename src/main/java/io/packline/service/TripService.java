@@ -113,4 +113,9 @@ public class TripService {
         trip.setStatus(tripStatus);
         tripRepository.save(trip);
     }
+
+    public void displayDetails(Trip trip) {
+        System.out.println("| TRIP DETAILS |");
+        System.out.println(trip.getDetails());
+    }
 }

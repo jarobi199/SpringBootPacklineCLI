@@ -151,6 +151,12 @@ public abstract class Trip implements ListDisplay {
     public abstract TripType getTripType();
 
     public String getDetails() {
-        return null;
+        return "Name: " + name + "\n" +
+                "Trailhead: " + trailhead + "\n" +
+                "Trip Date: " + tripDate + "\n" +
+                "Distance (km): " + distanceKm + "\n" +
+                "Elevation Gain (m): " + elevationGainM + "\n" +
+                "Status: " + status + "\n" +
+                "Notes: " + notes;
     }
 }

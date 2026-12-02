@@ -30,10 +30,18 @@ public class TripsMenu implements IMenu {
                 case 1 -> listAllTrips();
                 case 2 -> listUpcomingTrips();
                 case 3 -> planTrip();
+                case 4 -> viewTripDetail();
                 case 8 -> completeCancelTrip();
             }
         }
         while (choice != 0);
+    }
+
+    public void viewTripDetail() {
+        Trip trip = tripService.listTripsAndSelect();
+        if (trip != null) {
+            tripService.displayDetails(trip);
+        }
     }
 
     public void completeCancelTrip() {
