@@ -10,6 +10,7 @@ import io.packline.enums.TripStatus;
 import io.packline.enums.TripType;
 import io.packline.model.BackpackingTrip;
 import io.packline.model.DayHike;
+import io.packline.model.ResupplyPoint;
 import io.packline.model.Trip;
 import io.packline.repository.TripRepository;
 import io.packline.util.InputHandler;
@@ -17,7 +18,6 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
@@ -119,15 +119,15 @@ public class TripService {
 
     public Trip listTripsAndSelect(TripType tripType) {
         Trip trip = null;
-        List<Trip> trips = new ArrayList<>();
+        List<Trip> trips;
 
         if(TripType.NONE.equals(tripType)) {
             trips = tripRepository.findByUserIdAndStatus(SessionContext.getUser().getId(), TripStatus.PLANNED);
         }
         else
         {
-            tripRepository.findByUserIdAndStatus(SessionContext.getUser().getId(), TripStatus.PLANNED)
-                    .stream().filter(t -> t.getTripType().equals(tripType));
+            trips = tripRepository.findByUserIdAndStatus(SessionContext.getUser().getId(), TripStatus.PLANNED)
+                    .stream().filter(t -> t.getTripType().equals(tripType)).toList();
         }
 
         if (trips.isEmpty()) {
@@ -156,6 +156,26 @@ public class TripService {
     }
 
     public void addResupplyPoint(BackpackingTrip backpackingTrip, String name, double distance, String notes) {
-        //TODO: Add code here
+        ResupplyPoint resupplyPoint = new ResupplyPoint(name, distance, notes);
+        backpackingTrip.getResupplyPoints().add(resupplyPoint);
+        tripRepository.save(backpackingTrip);
+    }
+
+    public ResupplyPoint listResupplyPointsAndSelect(BackpackingTrip backpackingTrip) {
+        ResupplyPoint resupplyPoint = null;
+        List<ResupplyPoint> resupplyPoints =backpackingTrip.getResupplyPoints();
+        if (resupplyPoints.isEmpty()) {
+            System.out.println("There are no resupply points available.");
+        }
+        else
+        {
+            resupplyPoint = InputHandler.selectFromList(backpackingTrip.getResupplyPoints(), "Select a resupply point:");
+        }
+
+        return resupplyPoint;
+    }
+
+    public void removeResupplyPoint(BackpackingTrip backpackingTrip,  ResupplyPoint resupplyPoint) {
+        backpackingTrip.getResupplyPoints().remove(resupplyPoint);
     }
 }

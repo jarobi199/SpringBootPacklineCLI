@@ -5,6 +5,7 @@ import io.packline.enums.TripStatus;
 import io.packline.enums.TripType;
 import io.packline.interfaces.IMenu;
 import io.packline.model.BackpackingTrip;
+import io.packline.model.ResupplyPoint;
 import io.packline.model.Trip;
 import io.packline.service.TripService;
 import io.packline.util.InputHandler;
@@ -33,10 +34,27 @@ public class TripsMenu implements IMenu {
                 case 3 -> planTrip();
                 case 4 -> viewTripDetail();
                 case 6 -> addResupplyPoint();
+                case 7 -> removeResupplyPoint();
                 case 8 -> completeCancelTrip();
             }
         }
         while (choice != 0);
+    }
+
+    public void removeResupplyPoint() {
+        Trip trip = tripService.listTripsAndSelect(TripType.BACKPACKING);
+        if (trip != null) {
+            BackpackingTrip backpackingTrip = (BackpackingTrip) trip;
+            ResupplyPoint resupplyPoint = tripService.listResupplyPointsAndSelect(backpackingTrip);
+            if (resupplyPoint != null) {
+                System.out.println("Are you sure you want this resupply point? (Y/N):");
+                boolean answer = InputHandler.getBooleanInput();
+                if(answer) {
+                    tripService.removeResupplyPoint(backpackingTrip, resupplyPoint);
+                    System.out.println("The resupply point has been removed successfully!");
+                }
+            }
+        }
     }
 
     public void addResupplyPoint() {
@@ -44,13 +62,14 @@ public class TripsMenu implements IMenu {
         if (trip != null) {
             System.out.println("Please enter the trip name:");
             String name = InputHandler.getStringInput();
-            System.out.println("Please enter the trip distance in kilometers from thr trailhead:");
+            System.out.println("Please enter the trip distance in kilometers from the trailhead:");
             double distance = InputHandler.getDoubleInput();
             System.out.println("Please enter the notes:");
             String notes = InputHandler.getStringInput();
 
             BackpackingTrip backpackingTrip = (BackpackingTrip) trip;
             tripService.addResupplyPoint(backpackingTrip, name, distance, notes);
+            System.out.println("The resupply point has been added!");
         }
     }
 

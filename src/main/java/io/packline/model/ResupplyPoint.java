@@ -1,4 +1,10 @@
 package io.packline.model;
 
-public record ResupplyPoint(String name, double kmFromTrailhead, String notes) {
+import io.packline.interfaces.ListDisplay;
+
+public record ResupplyPoint(String name, double kmFromTrailhead, String notes) implements ListDisplay {
+    @Override
+    public String getLabel() {
+        return name;
+    }
 }
