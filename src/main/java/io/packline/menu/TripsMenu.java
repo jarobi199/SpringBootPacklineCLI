@@ -4,6 +4,7 @@ import io.packline.enums.TrailDifficulty;
 import io.packline.enums.TripStatus;
 import io.packline.enums.TripType;
 import io.packline.interfaces.IMenu;
+import io.packline.model.BackpackingTrip;
 import io.packline.model.Trip;
 import io.packline.service.TripService;
 import io.packline.util.InputHandler;
@@ -31,21 +32,37 @@ public class TripsMenu implements IMenu {
                 case 2 -> listUpcomingTrips();
                 case 3 -> planTrip();
                 case 4 -> viewTripDetail();
+                case 6 -> addResupplyPoint();
                 case 8 -> completeCancelTrip();
             }
         }
         while (choice != 0);
     }
 
+    public void addResupplyPoint() {
+        Trip trip = tripService.listTripsAndSelect(TripType.BACKPACKING);
+        if (trip != null) {
+            System.out.println("Please enter the trip name:");
+            String name = InputHandler.getStringInput();
+            System.out.println("Please enter the trip distance in kilometers from thr trailhead:");
+            double distance = InputHandler.getDoubleInput();
+            System.out.println("Please enter the notes:");
+            String notes = InputHandler.getStringInput();
+
+            BackpackingTrip backpackingTrip = (BackpackingTrip) trip;
+            tripService.addResupplyPoint(backpackingTrip, name, distance, notes);
+        }
+    }
+
     public void viewTripDetail() {
-        Trip trip = tripService.listTripsAndSelect();
+        Trip trip = tripService.listTripsAndSelect(TripType.NONE);
         if (trip != null) {
             tripService.displayDetails(trip);
         }
     }
 
     public void completeCancelTrip() {
-        Trip trip = tripService.listTripsAndSelect();
+        Trip trip = tripService.listTripsAndSelect(TripType.NONE);
         if (trip != null) {
             System.out.println("[1] Complete trip");
             System.out.println("[2] Cancel trip");

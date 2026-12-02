@@ -1,6 +1,7 @@
 package io.packline.menu;
 
 import io.packline.enums.AlertType;
+import io.packline.enums.TripType;
 import io.packline.interfaces.IMenu;
 import io.packline.model.Trip;
 import io.packline.service.AlertService;
@@ -39,7 +40,7 @@ public class AlertsMenu implements IMenu {
     }
 
     public void checkSingleTrip() {
-        Trip trip = tripService.listTripsAndSelect();
+        Trip trip = tripService.listTripsAndSelect(TripType.NONE);
         if (trip != null) {
             alertService.displayAlerts(List.of(trip), null);
         }

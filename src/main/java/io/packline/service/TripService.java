@@ -7,6 +7,7 @@ import io.packline.alert.AlertManager;
 import io.packline.authentication.SessionContext;
 import io.packline.enums.TrailDifficulty;
 import io.packline.enums.TripStatus;
+import io.packline.enums.TripType;
 import io.packline.model.BackpackingTrip;
 import io.packline.model.DayHike;
 import io.packline.model.Trip;
@@ -16,6 +17,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
@@ -115,9 +117,19 @@ public class TripService {
         }
     }
 
-    public Trip listTripsAndSelect() {
+    public Trip listTripsAndSelect(TripType tripType) {
         Trip trip = null;
-        List<Trip> trips = tripRepository.findByUserIdAndStatus(SessionContext.getUser().getId(), TripStatus.PLANNED);
+        List<Trip> trips = new ArrayList<>();
+
+        if(TripType.NONE.equals(tripType)) {
+            trips = tripRepository.findByUserIdAndStatus(SessionContext.getUser().getId(), TripStatus.PLANNED);
+        }
+        else
+        {
+            tripRepository.findByUserIdAndStatus(SessionContext.getUser().getId(), TripStatus.PLANNED)
+                    .stream().filter(t -> t.getTripType().equals(tripType));
+        }
+
         if (trips.isEmpty()) {
             System.out.println("There are no trips available.");
         }
@@ -141,5 +153,9 @@ public class TripService {
     public void displayDetails(Trip trip) {
         System.out.println("| TRIP DETAILS |");
         System.out.println(trip.getDetails());
+    }
+
+    public void addResupplyPoint(BackpackingTrip backpackingTrip, String name, double distance, String notes) {
+        //TODO: Add code here
     }
 }
