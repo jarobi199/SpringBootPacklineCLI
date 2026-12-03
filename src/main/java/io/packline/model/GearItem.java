@@ -1,11 +1,12 @@
 package io.packline.model;
 
 import io.packline.enums.GearCategory;
+import io.packline.interfaces.Summarizable;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 @Document(collection = "users")
-public class GearItem {
+public class GearItem implements Summarizable {
     @Id
     private String id;
     private String userId;
@@ -102,5 +103,15 @@ public class GearItem {
 
     public void setNotes(String notes) {
         this.notes = notes;
+    }
+
+    @Override
+    public String getLabel() {
+        return name + " (" + category + ")";
+    }
+
+    @Override
+    public String getDetails() {
+        return null;
     }
 }

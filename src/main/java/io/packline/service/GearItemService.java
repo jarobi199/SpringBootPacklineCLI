@@ -4,7 +4,10 @@ import io.packline.authentication.SessionContext;
 import io.packline.enums.GearCategory;
 import io.packline.model.GearItem;
 import io.packline.repository.GearItemRepository;
+import io.packline.util.InputHandler;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class GearItemService {
@@ -16,6 +19,26 @@ public class GearItemService {
 
     public void addGearItem(String name, String brand, GearCategory gearCategory, int weightInGrams, boolean consumable, String notes) {
         GearItem gearItem = new GearItem(SessionContext.getUser().getId(), name, brand, gearCategory, weightInGrams, consumable, false, notes);
+        gearItemRepository.save(gearItem);
+    }
+
+    public GearItem listGearItemsAndSelect() {
+        GearItem gearItem = null;
+        List<GearItem> gearItems = gearItemRepository.findByUserId(SessionContext.getUser().getId());
+
+        if (gearItems.isEmpty()) {
+            System.out.println("There are no gear items available.");
+        }
+        else
+        {
+            gearItem = InputHandler.selectFromList(gearItems, "Select a gear item:");
+        }
+
+        return gearItem;
+    }
+
+    public void retireGearItem(GearItem gearItem) {
+        gearItem.setRetired(true);
         gearItemRepository.save(gearItem);
     }
 }

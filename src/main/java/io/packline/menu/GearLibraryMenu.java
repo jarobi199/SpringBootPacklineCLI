@@ -2,6 +2,7 @@ package io.packline.menu;
 
 import io.packline.enums.GearCategory;
 import io.packline.interfaces.IMenu;
+import io.packline.model.GearItem;
 import io.packline.service.GearItemService;
 import io.packline.util.InputHandler;
 import org.springframework.stereotype.Component;
@@ -30,7 +31,11 @@ public class GearLibraryMenu implements IMenu {
     }
 
     public void retireGearItem() {
-
+        GearItem gearItem = gearItemService.listGearItemsAndSelect();
+        if(gearItem != null)  {
+            gearItemService.retireGearItem(gearItem);
+            System.out.println("The gear item has been retired successfully!");
+        }
     }
 
     public void addGearItem() {
