@@ -52,18 +52,21 @@ public class GearItemService {
             System.out.println("There are no gear items available.");
         }
         else
-        {System.out.println("| LIST OF GEAR |");
+        {
+            System.out.println("| LIST OF GEAR |");
             Table gearTable = Clique.table(TableType.BOX_DRAW)
                     .headers(
                             "[*blue, bold]NAME[/]",
-                            "[*blue, bold]TRAILHEAD[/]",
-                            "[*blue, bold]TYPE[/]",
-                            "[*blue, bold]DATE[/]",
-                            "[*blue, bold]DISTANCE (KM)[/]",
-                            "[*blue, bold]STATUS[/]",
-                            "[*blue, bold]DAYS UNTIL TRIP[/]",
-                            "[*blue, bold]PACKING PROGRESS[/]"
+                            "[*blue, bold]BRAND[/]",
+                            "[*blue, bold]CATEGORY[/]",
+                            "[*blue, bold]WEIGHT (GRAMS)[/]",
+                            "[*blue, bold]CONSUMABLE[/]",
+                            "[*blue, bold]RETIRED[/]",
+                            "[*blue, bold]NOTES[/]"
                     );
+            gearItems.forEach(gearItem -> gearTable.row(gearItem.getName(), gearItem.getBrand(), gearItem.getCategory().name(), String.valueOf(gearItem.getWeightGrams()),
+                    String.valueOf(gearItem.isConsumable()), String.valueOf(gearItem.isRetired()), gearItem.getNotes()));
+            gearTable.render();
         }
     }
 }

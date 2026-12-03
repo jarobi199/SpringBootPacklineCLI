@@ -5,7 +5,7 @@ import io.packline.interfaces.Summarizable;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-@Document(collection = "users")
+@Document(collection = "gear_items")
 public class GearItem implements Summarizable {
     @Id
     private String id;
