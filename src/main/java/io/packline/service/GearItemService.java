@@ -1,5 +1,8 @@
 package io.packline.service;
 
+import io.github.kusoroadeolu.clique.Clique;
+import io.github.kusoroadeolu.clique.components.Table;
+import io.github.kusoroadeolu.clique.configuration.TableType;
 import io.packline.authentication.SessionContext;
 import io.packline.enums.GearCategory;
 import io.packline.model.GearItem;
@@ -40,5 +43,27 @@ public class GearItemService {
     public void retireGearItem(GearItem gearItem) {
         gearItem.setRetired(true);
         gearItemRepository.save(gearItem);
+    }
+
+    public void listAllGear() {
+        List<GearItem> gearItems = gearItemRepository.findByUserId(SessionContext.getUser().getId());
+
+        if (gearItems.isEmpty()) {
+            System.out.println("There are no gear items available.");
+        }
+        else
+        {System.out.println("| LIST OF GEAR |");
+            Table gearTable = Clique.table(TableType.BOX_DRAW)
+                    .headers(
+                            "[*blue, bold]NAME[/]",
+                            "[*blue, bold]TRAILHEAD[/]",
+                            "[*blue, bold]TYPE[/]",
+                            "[*blue, bold]DATE[/]",
+                            "[*blue, bold]DISTANCE (KM)[/]",
+                            "[*blue, bold]STATUS[/]",
+                            "[*blue, bold]DAYS UNTIL TRIP[/]",
+                            "[*blue, bold]PACKING PROGRESS[/]"
+                    );
+        }
     }
 }

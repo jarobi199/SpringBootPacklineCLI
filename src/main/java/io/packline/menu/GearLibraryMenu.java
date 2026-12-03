@@ -23,11 +23,16 @@ public class GearLibraryMenu implements IMenu {
             printOptions();
             choice = InputHandler.getIntegerInput();
             switch (choice) {
+                case 1 -> listAllGear();
                 case 2 -> addGearItem();
                 case 5 -> retireGearItem();
             }
         }
         while (choice != 0);
+    }
+
+    public void listAllGear() {
+        gearItemService.listAllGear();
     }
 
     public void retireGearItem() {
