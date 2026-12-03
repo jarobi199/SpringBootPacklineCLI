@@ -156,6 +156,11 @@ public abstract class Trip implements ListDisplay {
                 "Notes: " + notes;
     }
 
+    @Override
+    public String getLabel() {
+        return name + " - " + getTripType() + " (" + tripDate + ")";
+    }
+
     public abstract Set<GearCategory> getRequiredGearCategories();
 
     public abstract TripType getTripType();

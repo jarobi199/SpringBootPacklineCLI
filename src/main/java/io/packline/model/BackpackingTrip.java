@@ -1,5 +1,8 @@
 package io.packline.model;
 
+import io.github.kusoroadeolu.clique.Clique;
+import io.github.kusoroadeolu.clique.components.Table;
+import io.github.kusoroadeolu.clique.configuration.TableType;
 import io.packline.enums.GearCategory;
 import io.packline.enums.TripStatus;
 import io.packline.enums.TripType;
@@ -53,11 +56,6 @@ public class BackpackingTrip extends Trip {
     }
 
     @Override
-    public String getLabel() {
-        return name + " (" + tripDate + ")";
-    }
-
-    @Override
     public String getDetails() {
         return super.getDetails() +
                 "Number of nights: " + nights + "\n" +
@@ -65,8 +63,15 @@ public class BackpackingTrip extends Trip {
     }
 
     private String displayResupplyPoints() {
-        //TODO: Add code here
-        return null;
+        Table resupplyTable = Clique.table(TableType.BOX_DRAW)
+                .headers(
+                        "[*blue, bold]NAME[/]",
+                        "[*blue, bold]KM FROM TRAILHEAD[/]",
+                        "[*blue, bold]NOTES[/]"
+                );
+        resupplyPoints.forEach(r -> resupplyTable.row(r.name(), String.valueOf(r.kmFromTrailhead()), r.notes()));
+
+        return resupplyTable.get();
     }
 
 }

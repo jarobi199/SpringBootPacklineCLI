@@ -54,11 +54,6 @@ public class DayHike extends Trip {
     }
 
     @Override
-    public String getLabel() {
-        return name + " (" + tripDate + ")";
-    }
-
-    @Override
     public String getDetails() {
         return super.getDetails() +
                 "Estimated Hours: " + estimatedHours + "\n" +

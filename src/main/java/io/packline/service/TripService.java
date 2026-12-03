@@ -181,4 +181,29 @@ public class TripService {
         backpackingTrip.getResupplyPoints().remove(resupplyPoint);
         tripRepository.save(backpackingTrip);
     }
+
+    public void editDayHike(DayHike dayHike, String name, String trailhead, LocalDate tripDate, double distance, int elevation, String notes, int estimatedHours, TrailDifficulty trailDifficulty) {
+        dayHike.setName(name);
+        dayHike.setTrailhead(trailhead);
+        dayHike.setTripDate(tripDate);
+        dayHike.setDistanceKm(distance);
+        dayHike.setElevationGainM(elevation);
+        dayHike.setNotes(notes);
+        dayHike.setEstimatedHours(estimatedHours);
+        dayHike.setTrailDifficulty(trailDifficulty);
+
+        tripRepository.save(dayHike);
+    }
+
+    public void editBackpacking(BackpackingTrip backpackingTrip, String name, String trailhead, LocalDate tripDate, double distance, int elevation, String notes, int nights) {
+        backpackingTrip.setName(name);
+        backpackingTrip.setTrailhead(trailhead);
+        backpackingTrip.setTripDate(tripDate);
+        backpackingTrip.setDistanceKm(distance);
+        backpackingTrip.setElevationGainM(elevation);
+        backpackingTrip.setNotes(notes);
+        backpackingTrip.setNights(nights);
+
+        tripRepository.save(backpackingTrip);
+    }
 }

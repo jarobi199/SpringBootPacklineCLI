@@ -5,6 +5,7 @@ import io.packline.enums.TripStatus;
 import io.packline.enums.TripType;
 import io.packline.interfaces.IMenu;
 import io.packline.model.BackpackingTrip;
+import io.packline.model.DayHike;
 import io.packline.model.ResupplyPoint;
 import io.packline.model.Trip;
 import io.packline.service.TripService;
@@ -33,12 +34,50 @@ public class TripsMenu implements IMenu {
                 case 2 -> listUpcomingTrips();
                 case 3 -> planTrip();
                 case 4 -> viewTripDetail();
+                case 5 -> editTripDetail();
                 case 6 -> addResupplyPoint();
                 case 7 -> removeResupplyPoint();
                 case 8 -> completeCancelTrip();
             }
         }
         while (choice != 0);
+    }
+
+    public void editTripDetail() {
+        Trip trip = tripService.listTripsAndSelect(TripType.NONE);
+        if (trip != null) {
+            System.out.println("Please enter the trip name:");
+            String name = InputHandler.getStringInput();
+            System.out.println("Please enter the trailhead name:");
+            String trailhead = InputHandler.getStringInput();
+            System.out.println("Please enter the date of the trip (YYYY-MM-DD):");
+            LocalDate tripDate = InputHandler.getDateInput();
+            System.out.println("Please enter the trip distance in kilometers:");
+            double distance = InputHandler.getDoubleInput();
+            System.out.println("Please enter the elevation gain in meters:");
+            int elevation = InputHandler.getIntegerInput();
+            System.out.println("Please enter the notes:");
+            String notes = InputHandler.getStringInput();
+
+            switch(trip.getTripType()) {
+                case DAY_HIKE -> {
+                    System.out.println("Please enter the estimated number of hours:");
+                    int estimatedHours = InputHandler.getIntegerInput();
+                    System.out.println("Please enter the trail difficulty (EASY, MODERATE, HARD, STRENUOUS):");
+                    TrailDifficulty trailDifficulty = TrailDifficulty.valueOf(InputHandler.getStringInput().toUpperCase());
+                    DayHike dayHike = (DayHike) trip;
+
+                    tripService.editDayHike(dayHike, name, trailhead, tripDate, distance, elevation, notes, estimatedHours, trailDifficulty);
+                }
+                case BACKPACKING -> {
+                    System.out.println("Please enter the  number of nights:");
+                    int nights = InputHandler.getIntegerInput();
+                    BackpackingTrip backpackingTrip = (BackpackingTrip) trip;
+
+                    tripService.editBackpacking(backpackingTrip, name, trailhead, tripDate, distance, elevation, notes, nights);
+                }
+            }
+        }
     }
 
     public void removeResupplyPoint() {
