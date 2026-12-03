@@ -3,7 +3,7 @@ package io.packline.model;
 import io.packline.enums.GearCategory;
 import io.packline.enums.TripStatus;
 import io.packline.enums.TripType;
-import io.packline.interfaces.ListDisplay;
+import io.packline.interfaces.Summarizable;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Set;
 
 @Document(collection = "trips")
-public abstract class Trip implements ListDisplay {
+public abstract class Trip implements Summarizable {
     @Id
     protected String id;
     protected String userId;

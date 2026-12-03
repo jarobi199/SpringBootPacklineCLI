@@ -1,5 +1,6 @@
 package io.packline.alert;
 
+import io.packline.interfaces.AlertStrategy;
 import io.packline.model.Trip;
 import org.springframework.stereotype.Component;
 

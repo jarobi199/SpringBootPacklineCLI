@@ -1,9 +1,9 @@
 package io.packline.model;
 
 import io.packline.enums.GearCategory;
-import io.packline.interfaces.ListDisplay;
+import io.packline.interfaces.Summarizable;
 
-public class PackingEntry implements ListDisplay {
+public class PackingEntry implements Summarizable {
     private String gearItemId;
     private int quantity;
     private boolean packed;
@@ -62,5 +62,10 @@ public class PackingEntry implements ListDisplay {
     @Override
     public String getLabel() {
         return gearName + " (" + gearCategory + ")";
+    }
+
+    @Override
+    public String getDetails() {
+        return null;
     }
 }

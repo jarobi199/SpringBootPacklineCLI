@@ -3,6 +3,7 @@ package io.packline.alert;
 import io.packline.authentication.SessionContext;
 import io.packline.enums.AlertType;
 import io.packline.enums.TripType;
+import io.packline.interfaces.AlertStrategy;
 import io.packline.model.Trip;
 import org.springframework.stereotype.Component;
 

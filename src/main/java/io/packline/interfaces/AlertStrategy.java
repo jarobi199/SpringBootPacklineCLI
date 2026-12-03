@@ -1,5 +1,6 @@
-package io.packline.alert;
+package io.packline.interfaces;
 
+import io.packline.alert.AlertResult;
 import io.packline.model.Trip;
 
 import java.util.Optional;

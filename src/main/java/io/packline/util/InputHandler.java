@@ -1,6 +1,6 @@
 package io.packline.util;
 
-import io.packline.interfaces.ListDisplay;
+import io.packline.interfaces.Summarizable;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -121,7 +121,7 @@ public class InputHandler {
     }
 
     // Prints a numbered list; returns null if the user enters 0 (cancel).
-    public static <T extends ListDisplay> T selectFromList(List<T> items, String prompt) {
+    public static <T extends Summarizable> T selectFromList(List<T> items, String prompt) {
         for (int i = 0; i < items.size(); i++) {
             System.out.println("[" + (i + 1) + "] " + items.get(i).getLabel());
         }

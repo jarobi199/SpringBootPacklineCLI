@@ -1,7 +1,6 @@
 package io.packline.menu;
 
 import io.packline.enums.GearCategory;
-import io.packline.enums.TrailDifficulty;
 import io.packline.interfaces.IMenu;
 import io.packline.service.GearItemService;
 import io.packline.util.InputHandler;
@@ -38,11 +37,18 @@ public class GearLibraryMenu implements IMenu {
                 "    FOOD, NAVIGATION, LIGHTING, FIRST_AID, SUN_PROTECTION, EMERGENCY, CLOTHING,\n" +
                 "    TOOLS , OTHER):");
         GearCategory gearCategory = GearCategory.valueOf(InputHandler.getStringInput().toUpperCase());
-    }
+        System.out.println("Please enter the weight in grams:");
+        int weightInGrams = InputHandler.getIntegerInput();
+        boolean consumable = false;
+        if(GearCategory.FOOD.equals(gearCategory)) {
+            consumable = true;
+        }
+        System.out.println("Please enter the notes:");
+        String notes = InputHandler.getStringInput();
 
-    //	Prompt name, brand, category (from enum), weight in grams (positive whole number),
-    //	consumable flag (pre-filled yes when the category is FOOD, otherwise no; can be overridden),
-    //	and optional notes. New items default to retired = false.
+        gearItemService.addGearItem(name, brand, gearCategory, weightInGrams, consumable, notes);
+        System.out.println("The gear item has been added successfully!");
+    }
 
     public void printOptions() {
         System.out.println("[1] List all gear");

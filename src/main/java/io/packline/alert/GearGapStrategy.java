@@ -2,6 +2,7 @@ package io.packline.alert;
 
 import io.packline.enums.AlertType;
 import io.packline.enums.GearCategory;
+import io.packline.interfaces.AlertStrategy;
 import io.packline.model.Trip;
 import org.springframework.stereotype.Component;
 

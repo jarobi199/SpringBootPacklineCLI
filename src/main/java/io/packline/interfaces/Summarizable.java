@@ -1,5 +1,6 @@
 package io.packline.interfaces;
 
-public interface ListDisplay {
+public interface Summarizable {
     String getLabel();
+    String getDetails();
 }
