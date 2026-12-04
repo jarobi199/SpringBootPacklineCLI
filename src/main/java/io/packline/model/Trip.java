@@ -156,6 +156,10 @@ public abstract class Trip implements Summarizable {
                 "Notes: " + notes + "\n";
     }
 
+    public String getPackingProgressMessage() {
+        return getPackingListCategories().size() + " of " + getRequiredGearCategories().size() + " gear items packed.";
+    }
+
     @Override
     public String getLabel() {
         return name + " - " + getTripType() + " (" + tripDate + ")";

@@ -27,10 +27,18 @@ public class PackingListsMenu implements IMenu {
             printOptions();
             choice = InputHandler.getIntegerInput();
             switch (choice) {
+                case 1 -> viewPackingLists();
                 case 2 -> addGearToTrip();
             }
         }
         while (choice != 0);
+    }
+
+    public void viewPackingLists() {
+        Trip trip = tripService.listTripsAndSelect(TripType.NONE);
+        if (trip != null) {
+            tripService.viewPackingList(trip);
+        }
     }
 
     public void addGearToTrip() {

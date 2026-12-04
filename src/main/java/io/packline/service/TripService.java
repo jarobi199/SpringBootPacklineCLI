@@ -52,9 +52,8 @@ public class TripService {
                             "[*blue, bold]PACKING PROGRESS[/]"
                     );
             trips.forEach(trip -> {
-                String packingMessage = trip.getPackingListCategories().size() + " of " +  trip.getRequiredGearCategories().size() + " gear items packed.";
                 long daysUntilTrip = ChronoUnit.DAYS.between(LocalDate.now(), trip.getTripDate());
-                tripTable.row(trip.getName(), trip.getTrailhead(), trip.getTripType().name(), trip.getTripDate().toString(), String.valueOf(trip.getDistanceKm()), trip.getStatus().name(), String.valueOf(daysUntilTrip), packingMessage);
+                tripTable.row(trip.getName(), trip.getTrailhead(), trip.getTripType().name(), trip.getTripDate().toString(), String.valueOf(trip.getDistanceKm()), trip.getStatus().name(), String.valueOf(daysUntilTrip), trip.getPackingProgressMessage());
             });
             tripTable.render();
         }
@@ -150,6 +149,7 @@ public class TripService {
     public void displayDetails(Trip trip) {
         System.out.println("| TRIP DETAILS |");
         System.out.println(trip.getDetails());
+        displayPackingLists(trip.getPackingList());
     }
 
     public void addResupplyPoint(BackpackingTrip backpackingTrip, String name, double distance, String notes) {
@@ -218,4 +218,35 @@ public class TripService {
         tripRepository.save(trip);
     }
 
+    public void displayPackingLists(List<PackingEntry> packingEntries) {
+        if (packingEntries.isEmpty()) {
+            System.out.println("There are no packings lists in this trip.");
+        }
+        else
+        {
+            System.out.println("| PACKING LIST |");
+            Table packingListTable = Clique.table(TableType.BOX_DRAW)
+                    .headers(
+                            "[*blue, bold]GEAR NAME[/]",
+                            "[*blue, bold]GEAR CATEGORY[/]",
+                            "[*blue, bold]QUANTITY[/]",
+                            "[*blue, bold]WEIGHT (GRAMS)[/]",
+                            "[*blue, bold]CONSUMABLE?[/]",
+                            "[*blue, bold]PACKED[/]"
+                    );
+            packingEntries.forEach(packingEntry -> {
+                String packed = packingEntry.isPacked() ? "✓" : "";
+                packingListTable.row(packingEntry.getGearName(), packingEntry.getGearCategory().name(), String.valueOf(packingEntry.getQuantity()), String.valueOf(packingEntry.getWeightGrams()), String.valueOf(packingEntry.isConsumable()), packed);
+            });
+            packingListTable.render();
+        }
+    }
+
+    public void viewPackingList(Trip trip) {
+        displayPackingLists(trip.getPackingList());
+        System.out.println("TOTAL BASE WEIGHT: " + trip.getTotalBaseWeightGrams() + "g");
+        System.out.println("TOTAL PACKED WEIGHT: " + trip.getTotalPackedWeightGrams() + "g");
+        System.out.println("PACKING PROGRESS: " + trip.getPackingProgressMessage());
+        //TODO: Add remaining totals here
+    }
 }
