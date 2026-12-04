@@ -26,9 +26,23 @@ public class GearItemService {
         this.tripService = tripService;
     }
 
-    public void addGearItem(String name, String brand, GearCategory gearCategory, int weightInGrams, boolean consumable, String notes) {
-        GearItem gearItem = new GearItem(SessionContext.getUser().getId(), name, brand, gearCategory, weightInGrams, consumable, false, notes);
-        gearItemRepository.save(gearItem);
+    public void addEditGearItem(GearItem gearItem, String name, String brand, GearCategory gearCategory, int weightInGrams, boolean consumable, String notes) {
+        if(gearItem != null) {
+            gearItem.setName(name);
+            gearItem.setBrand(brand);
+            gearItem.setCategory(gearCategory);
+            gearItem.setWeightGrams(weightInGrams);
+            gearItem.setConsumable(consumable);
+            gearItem.setNotes(notes);
+            gearItemRepository.save(gearItem);
+            System.out.println("The gear item has been successfully edited!");
+        }
+        else
+        {
+            GearItem newGearItem = new GearItem(SessionContext.getUser().getId(), name, brand, gearCategory, weightInGrams, consumable, false, notes);
+            gearItemRepository.save(newGearItem);
+            System.out.println("The gear item has been successfully added!");
+        }
     }
 
     public GearItem listGearItemsAndSelect() {

@@ -24,9 +24,9 @@ public class GearLibraryMenu implements IMenu {
             choice = InputHandler.getIntegerInput();
             switch (choice) {
                 case 1 -> listAllGear();
-                case 2 -> addGearItem();
+                case 2 -> addEditGearItem(choice);
                 case 3 -> viewGearDetail();
-                case 4 -> editGearItem();
+                case 4 -> addEditGearItem(choice);
                 case 5 -> retireGearItem();
             }
         }
@@ -38,6 +38,30 @@ public class GearLibraryMenu implements IMenu {
         if(gearItem != null)  {
             //TODO: Add code here
         }
+    }
+
+    public void addEditGearItem(int choice) {
+        GearItem gearItem = null;
+        if(choice == 4) {
+            gearItem = gearItemService.listGearItemsAndSelect();
+        }
+
+        System.out.println("Please enter the name:");
+        String name = InputHandler.getStringInput();
+        System.out.println("Please enter the brand:");
+        String brand = InputHandler.getStringInput();
+        System.out.println("""
+                Please enter the gear category (PACK, SHELTER, SLEEP_SYSTEM, HYDRATION, WATER_TREATMENT, COOKING,
+                    FOOD, NAVIGATION, LIGHTING, FIRST_AID, SUN_PROTECTION, EMERGENCY, CLOTHING,
+                    TOOLS , OTHER):""");
+        GearCategory gearCategory = GearCategory.valueOf(InputHandler.getStringInput().toUpperCase());
+        System.out.println("Please enter the weight in grams:");
+        int weightInGrams = InputHandler.getIntegerInput();
+        boolean consumable = GearCategory.FOOD.equals(gearCategory);
+        System.out.println("Please enter the notes:");
+        String notes = InputHandler.getStringInput();
+
+        gearItemService.addEditGearItem(gearItem, name, brand, gearCategory, weightInGrams, consumable, notes);
     }
 
     public void viewGearDetail() {
@@ -57,26 +81,6 @@ public class GearLibraryMenu implements IMenu {
             gearItemService.retireGearItem(gearItem);
             System.out.println("The gear item has been retired successfully!");
         }
-    }
-
-    public void addGearItem() {
-        System.out.println("Please enter the name:");
-        String name = InputHandler.getStringInput();
-        System.out.println("Please enter the brand:");
-        String brand = InputHandler.getStringInput();
-        System.out.println("""
-                Please enter the gear category (PACK, SHELTER, SLEEP_SYSTEM, HYDRATION, WATER_TREATMENT, COOKING,
-                    FOOD, NAVIGATION, LIGHTING, FIRST_AID, SUN_PROTECTION, EMERGENCY, CLOTHING,
-                    TOOLS , OTHER):""");
-        GearCategory gearCategory = GearCategory.valueOf(InputHandler.getStringInput().toUpperCase());
-        System.out.println("Please enter the weight in grams:");
-        int weightInGrams = InputHandler.getIntegerInput();
-        boolean consumable = GearCategory.FOOD.equals(gearCategory);
-        System.out.println("Please enter the notes:");
-        String notes = InputHandler.getStringInput();
-
-        gearItemService.addGearItem(name, brand, gearCategory, weightInGrams, consumable, notes);
-        System.out.println("The gear item has been added successfully!");
     }
 
     public void printOptions() {
