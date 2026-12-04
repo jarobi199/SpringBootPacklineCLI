@@ -128,13 +128,13 @@ public abstract class Trip implements Summarizable {
 
     public Set<GearCategory> getPackingListCategories() {
         Set<GearCategory> categories = EnumSet.noneOf(GearCategory.class);
-        packingList.forEach(e -> categories.add(e.gearCategory()));
+        packingList.forEach(e -> categories.add(e.getGearCategory()));
         return categories;
     }
 
     public int getTotalPackedWeightGrams() {
         return packingList.stream()
-            .mapToInt(e -> e.weightGrams() * e.quantity())
+            .mapToInt(e -> e.getWeightGrams() * e.getQuantity())
             .sum();
     }
 
@@ -142,7 +142,7 @@ public abstract class Trip implements Summarizable {
     public int getTotalBaseWeightGrams() {
         return packingList.stream()
             .filter(e -> !e.isConsumable())
-            .mapToInt(e -> e.weightGrams() * e.quantity())
+            .mapToInt(e -> e.getWeightGrams() * e.getQuantity())
             .sum();
     }
 
@@ -153,7 +153,7 @@ public abstract class Trip implements Summarizable {
                 "Distance (km): " + distanceKm + "\n" +
                 "Elevation Gain (m): " + elevationGainM + "\n" +
                 "Status: " + status + "\n" +
-                "Notes: " + notes;
+                "Notes: " + notes + "\n";
     }
 
     @Override

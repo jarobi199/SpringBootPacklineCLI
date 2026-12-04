@@ -47,7 +47,7 @@ public class GearItemService {
 
     public GearItem listGearItemsAndSelect() {
         GearItem gearItem = null;
-        List<GearItem> gearItems = gearItemRepository.findByUserId(SessionContext.getUser().getId());
+        List<GearItem> gearItems = gearItemRepository.findByUserIdAndRetiredFalse(SessionContext.getUser().getId());
 
         if (gearItems.isEmpty()) {
             System.out.println("There are no gear items available.");

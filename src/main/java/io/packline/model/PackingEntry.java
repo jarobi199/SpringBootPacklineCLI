@@ -27,32 +27,60 @@ public class PackingEntry implements Summarizable {
         this.isConsumable = isConsumable;
     }
 
-    public String gearItemId() {
+    public String getGearItemId() {
         return gearItemId;
     }
 
-    public int quantity() {
+    public void setGearItemId(String gearItemId) {
+        this.gearItemId = gearItemId;
+    }
+
+    public int getQuantity() {
         return quantity;
     }
 
-    public boolean packed() {
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+
+    public boolean isPacked() {
         return packed;
     }
 
-    public String gearName() {
+    public void setPacked(boolean packed) {
+        this.packed = packed;
+    }
+
+    public String getGearName() {
         return gearName;
     }
 
-    public GearCategory gearCategory() {
+    public void setGearName(String gearName) {
+        this.gearName = gearName;
+    }
+
+    public GearCategory getGearCategory() {
         return gearCategory;
     }
 
-    public int weightGrams() {
+    public void setGearCategory(GearCategory gearCategory) {
+        this.gearCategory = gearCategory;
+    }
+
+    public int getWeightGrams() {
         return weightGrams;
+    }
+
+    public void setWeightGrams(int weightGrams) {
+        this.weightGrams = weightGrams;
     }
 
     public boolean isConsumable() {
         return isConsumable;
+    }
+
+    public void setConsumable(boolean consumable) {
+        isConsumable = consumable;
     }
 
     public int getLineWeightGrams() {

@@ -8,10 +8,7 @@ import io.packline.authentication.SessionContext;
 import io.packline.enums.TrailDifficulty;
 import io.packline.enums.TripStatus;
 import io.packline.enums.TripType;
-import io.packline.model.BackpackingTrip;
-import io.packline.model.DayHike;
-import io.packline.model.ResupplyPoint;
-import io.packline.model.Trip;
+import io.packline.model.*;
 import io.packline.repository.TripRepository;
 import io.packline.util.InputHandler;
 import org.springframework.stereotype.Service;
@@ -206,4 +203,19 @@ public class TripService {
 
         tripRepository.save(backpackingTrip);
     }
+
+    public void addGear(Trip trip, GearItem gearItem, int quantity) {
+        PackingEntry packingEntry = trip.getPackingList().stream().filter(p -> gearItem.getId().equals(p.getGearItemId())).findFirst().orElse(null);
+        if (packingEntry == null) {
+            packingEntry = new PackingEntry(gearItem.getId(), quantity, false, gearItem.getName(), gearItem.getCategory(), gearItem.getWeightGrams(), gearItem.isConsumable());
+            trip.getPackingList().add(packingEntry);
+        }
+        else
+        {
+            packingEntry.setQuantity(packingEntry.getQuantity() + quantity);
+        }
+
+        tripRepository.save(trip);
+    }
+
 }

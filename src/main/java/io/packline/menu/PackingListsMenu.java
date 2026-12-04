@@ -1,6 +1,10 @@
 package io.packline.menu;
 
+import io.packline.enums.TripType;
 import io.packline.interfaces.IMenu;
+import io.packline.model.GearItem;
+import io.packline.model.Trip;
+import io.packline.service.GearItemService;
 import io.packline.service.TripService;
 import io.packline.util.InputHandler;
 import org.springframework.stereotype.Component;
@@ -9,9 +13,11 @@ import org.springframework.stereotype.Component;
 public class PackingListsMenu implements IMenu {
 
     private final TripService tripService;
+    private final GearItemService gearItemService;
 
-    public PackingListsMenu(TripService tripService) {
+    public PackingListsMenu(TripService tripService, GearItemService gearItemService) {
         this.tripService = tripService;
+        this.gearItemService = gearItemService;
     }
 
     @Override
@@ -21,10 +27,23 @@ public class PackingListsMenu implements IMenu {
             printOptions();
             choice = InputHandler.getIntegerInput();
             switch (choice) {
-
+                case 2 -> addGearToTrip();
             }
         }
         while (choice != 0);
+    }
+
+    public void addGearToTrip() {
+        Trip trip = tripService.listTripsAndSelect(TripType.NONE);
+        if (trip != null) {
+            GearItem gearItem = gearItemService.listGearItemsAndSelect();
+            if (gearItem != null) {
+                System.out.println("Enter the quantity of the gear item that you would like to add to the trip:");
+                int quantity = InputHandler.getIntegerInput();
+                tripService.addGear(trip, gearItem, quantity);
+                System.out.println("The gear item has been added successfully to the trip!");
+            }
+        }
     }
 
     public void printOptions() {
