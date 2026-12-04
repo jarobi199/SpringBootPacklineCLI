@@ -33,13 +33,6 @@ public class GearLibraryMenu implements IMenu {
         while (choice != 0);
     }
 
-    public void editGearItem() {
-        GearItem gearItem = gearItemService.listGearItemsAndSelect();
-        if(gearItem != null)  {
-            //TODO: Add code here
-        }
-    }
-
     public void addEditGearItem(int choice) {
         GearItem gearItem = null;
         if(choice == 4) {

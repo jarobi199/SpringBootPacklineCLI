@@ -12,6 +12,7 @@ public class MainMenu implements IMenu {
     private final AlertsMenu alertsMenu;
     private final TripsMenu tripsMenu;
     private final GearLibraryMenu gearLibraryMenu;
+    private final PackingListsMenu packingListsMenu;
     private final GoodbyeMenu goodbyeMenu;
 
     public MainMenu(AuthenticateMenu authenticateMenu,
@@ -19,6 +20,7 @@ public class MainMenu implements IMenu {
                     AlertsMenu alertsMenu,
                     TripsMenu tripsMenu,
                     GearLibraryMenu gearLibraryMenu,
+                    PackingListsMenu packingListsMenu,
                     GoodbyeMenu goodbyeMenu) {
         this.authenticateMenu = authenticateMenu;
         this.settingsMenu = settingsMenu;
@@ -26,10 +28,11 @@ public class MainMenu implements IMenu {
         this.alertsMenu = alertsMenu;
         this.tripsMenu = tripsMenu;
         this.gearLibraryMenu = gearLibraryMenu;
+        this.packingListsMenu = packingListsMenu;
     }
 
     public void show() {
-        int choice = 0;
+        int choice;
         IMenu menu;
 
         System.out.println();
@@ -43,6 +46,7 @@ public class MainMenu implements IMenu {
             menu = switch (choice) {
                 case 1 -> tripsMenu;
                 case 2 -> gearLibraryMenu;
+                case 3 -> packingListsMenu;
                 case 5 -> alertsMenu;
                 case 6 -> settingsMenu;
                 case 0 -> goodbyeMenu;
