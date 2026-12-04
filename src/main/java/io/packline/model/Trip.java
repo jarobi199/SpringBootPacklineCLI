@@ -146,6 +146,13 @@ public abstract class Trip implements Summarizable {
             .sum();
     }
 
+    public int getConsumableWeightGrams() {
+        return packingList.stream()
+                .filter(PackingEntry::isConsumable)
+                .mapToInt(e -> e.getWeightGrams() * e.getQuantity())
+                .sum();
+    }
+
     public String getDetails() {
         return "Name: " + name + "\n" +
                 "Trailhead: " + trailhead + "\n" +
