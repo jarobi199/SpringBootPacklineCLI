@@ -6,7 +6,9 @@ import io.github.kusoroadeolu.clique.configuration.TableType;
 import io.packline.authentication.SessionContext;
 import io.packline.enums.GearCategory;
 import io.packline.model.GearItem;
+import io.packline.model.Trip;
 import io.packline.repository.GearItemRepository;
+import io.packline.repository.TripRepository;
 import io.packline.util.InputHandler;
 import org.springframework.stereotype.Service;
 
@@ -15,9 +17,11 @@ import java.util.List;
 @Service
 public class GearItemService {
     private final GearItemRepository gearItemRepository;
+    private final TripRepository tripRepository;
 
-    public GearItemService(GearItemRepository gearItemRepository) {
+    public GearItemService(GearItemRepository gearItemRepository,  TripRepository tripRepository) {
         this.gearItemRepository = gearItemRepository;
+        this.tripRepository = tripRepository;
     }
 
     public void addGearItem(String name, String brand, GearCategory gearCategory, int weightInGrams, boolean consumable, String notes) {
@@ -69,4 +73,16 @@ public class GearItemService {
             gearTable.render();
         }
     }
+
+    public void viewGearDetail(GearItem gearItem) {
+        System.out.println(" | GEAR DETAIL |");
+        System.out.println(gearItem.getDetails());
+        System.out.println();
+
+        List<Trip> trips = tripRepository. findByUserIdAndPackingListGearItemId(SessionContext.getUser().getId(), gearItem.getId());
+        if (!trips.isEmpty()) {
+            //TODO: List trips where gear item appears here.
+        }
+    }
+
 }

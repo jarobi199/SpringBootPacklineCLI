@@ -112,6 +112,13 @@ public class GearItem implements Summarizable {
 
     @Override
     public String getDetails() {
-        return null;
+        return "Name: " + name + "\n" +
+                "Brand: " + brand + "\n" +
+                "Category: " + category + "\n" +
+                "Weight (g): " + weightGrams + "\n" +
+                "Consumable: " + consumable + "\n" +
+                "Retired: " + retired + "\n" +
+                "Notes: " + notes;
     }
+
 }
