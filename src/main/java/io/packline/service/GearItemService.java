@@ -18,10 +18,12 @@ import java.util.List;
 public class GearItemService {
     private final GearItemRepository gearItemRepository;
     private final TripRepository tripRepository;
+    private final TripService tripService;
 
-    public GearItemService(GearItemRepository gearItemRepository,  TripRepository tripRepository) {
+    public GearItemService(GearItemRepository gearItemRepository,  TripRepository tripRepository, TripService tripService) {
         this.gearItemRepository = gearItemRepository;
         this.tripRepository = tripRepository;
+        this.tripService = tripService;
     }
 
     public void addGearItem(String name, String brand, GearCategory gearCategory, int weightInGrams, boolean consumable, String notes) {
@@ -81,7 +83,8 @@ public class GearItemService {
 
         List<Trip> trips = tripRepository. findByUserIdAndPackingListGearItemId(SessionContext.getUser().getId(), gearItem.getId());
         if (!trips.isEmpty()) {
-            //TODO: List trips where gear item appears here.
+            System.out.println("| TRIPS |");
+            tripService.displayTrips(trips);
         }
     }
 

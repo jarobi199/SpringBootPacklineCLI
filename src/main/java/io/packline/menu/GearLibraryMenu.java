@@ -26,10 +26,18 @@ public class GearLibraryMenu implements IMenu {
                 case 1 -> listAllGear();
                 case 2 -> addGearItem();
                 case 3 -> viewGearDetail();
+                case 4 -> editGearItem();
                 case 5 -> retireGearItem();
             }
         }
         while (choice != 0);
+    }
+
+    public void editGearItem() {
+        GearItem gearItem = gearItemService.listGearItemsAndSelect();
+        if(gearItem != null)  {
+            //TODO: Add code here
+        }
     }
 
     public void viewGearDetail() {
