@@ -32,13 +32,18 @@ public class PackingListsMenu implements IMenu {
                 case 2 -> addGearToTrip();
                 case 3 -> removeGearFromTrip();
                 case 4 -> markPackedUnpacked();
+                case 5 -> copyListFromAnotherTrip();
             }
         }
         while (choice != 0);
     }
 
+    public void copyListFromAnotherTrip(){
+
+    }
+
     public void removeGearFromTrip() {
-        Trip trip = tripService.listTripsAndSelect(TripType.NONE);
+        Trip trip = tripService.listPlannedTripsAndSelect(TripType.NONE);
         if (trip != null) {
             PackingEntry packingEntry = tripService.listPackingEntryAndSelect(trip);
             if (packingEntry != null) {
@@ -53,7 +58,7 @@ public class PackingListsMenu implements IMenu {
     }
 
     public void markPackedUnpacked() {
-        Trip trip = tripService.listTripsAndSelect(TripType.NONE);
+        Trip trip = tripService.listPlannedTripsAndSelect(TripType.NONE);
         if (trip != null) {
             PackingEntry packingEntry = tripService.listPackingEntryAndSelect(trip);
             if (packingEntry != null) {
@@ -69,14 +74,15 @@ public class PackingListsMenu implements IMenu {
     }
 
     public void viewPackingLists() {
-        Trip trip = tripService.listTripsAndSelect(TripType.NONE);
+        //TODO: List only upcoming trips
+        Trip trip = tripService.listPlannedTripsAndSelect(TripType.NONE);
         if (trip != null) {
             tripService.viewPackingList(trip);
         }
     }
 
     public void addGearToTrip() {
-        Trip trip = tripService.listTripsAndSelect(TripType.NONE);
+        Trip trip = tripService.listPlannedTripsAndSelect(TripType.NONE);
         if (trip != null) {
             GearItem gearItem = gearItemService.listGearItemsAndSelect();
             if (gearItem != null) {

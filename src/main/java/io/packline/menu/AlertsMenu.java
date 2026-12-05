@@ -40,7 +40,7 @@ public class AlertsMenu implements IMenu {
     }
 
     public void checkSingleTrip() {
-        Trip trip = tripService.listTripsAndSelect(TripType.NONE);
+        Trip trip = tripService.listPlannedTripsAndSelect(TripType.NONE);
         if (trip != null) {
             alertService.displayAlerts(List.of(trip), null);
         }

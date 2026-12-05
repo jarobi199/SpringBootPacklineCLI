@@ -113,7 +113,7 @@ public class TripService {
         }
     }
 
-    public Trip listTripsAndSelect(TripType tripType) {
+    public Trip listPlannedTripsAndSelect(TripType tripType) {
         Trip trip = null;
         List<Trip> trips;
 

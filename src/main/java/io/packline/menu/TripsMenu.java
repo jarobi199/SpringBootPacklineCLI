@@ -44,7 +44,7 @@ public class TripsMenu implements IMenu {
     }
 
     public void editTripDetail() {
-        Trip trip = tripService.listTripsAndSelect(TripType.NONE);
+        Trip trip = tripService.listPlannedTripsAndSelect(TripType.NONE);
         if (trip != null) {
             System.out.println("Please enter the trip name:");
             String name = InputHandler.getStringInput();
@@ -81,7 +81,7 @@ public class TripsMenu implements IMenu {
     }
 
     public void removeResupplyPoint() {
-        Trip trip = tripService.listTripsAndSelect(TripType.BACKPACKING);
+        Trip trip = tripService.listPlannedTripsAndSelect(TripType.BACKPACKING);
         if (trip != null) {
             BackpackingTrip backpackingTrip = (BackpackingTrip) trip;
             ResupplyPoint resupplyPoint = tripService.listResupplyPointsAndSelect(backpackingTrip);
@@ -97,7 +97,7 @@ public class TripsMenu implements IMenu {
     }
 
     public void addResupplyPoint() {
-        Trip trip = tripService.listTripsAndSelect(TripType.BACKPACKING);
+        Trip trip = tripService.listPlannedTripsAndSelect(TripType.BACKPACKING);
         if (trip != null) {
             System.out.println("Please enter the trip name:");
             String name = InputHandler.getStringInput();
@@ -113,14 +113,14 @@ public class TripsMenu implements IMenu {
     }
 
     public void viewTripDetail() {
-        Trip trip = tripService.listTripsAndSelect(TripType.NONE);
+        Trip trip = tripService.listPlannedTripsAndSelect(TripType.NONE);
         if (trip != null) {
             tripService.displayDetails(trip);
         }
     }
 
     public void completeCancelTrip() {
-        Trip trip = tripService.listTripsAndSelect(TripType.NONE);
+        Trip trip = tripService.listPlannedTripsAndSelect(TripType.NONE);
         if (trip != null) {
             System.out.println("[1] Complete trip");
             System.out.println("[2] Cancel trip");
