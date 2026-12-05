@@ -9,12 +9,14 @@ import io.packline.enums.TrailDifficulty;
 import io.packline.enums.TripStatus;
 import io.packline.enums.TripType;
 import io.packline.model.*;
+import io.packline.repository.GearItemRepository;
 import io.packline.repository.TripRepository;
 import io.packline.util.InputHandler;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
@@ -22,9 +24,11 @@ import java.util.List;
 public class TripService {
 
     private final TripRepository tripRepository;
+    private final GearItemRepository gearItemRepository;
 
-    public TripService(TripRepository tripRepository) {
+    public TripService(TripRepository tripRepository, GearItemRepository gearItemRepository) {
         this.tripRepository = tripRepository;
+        this.gearItemRepository = gearItemRepository;
     }
 
     public List<Trip> findByUserIdAndStatus(String userId, TripStatus status) {
@@ -111,6 +115,21 @@ public class TripService {
         {
             System.out.println("The backpacking trip is invalid and could not be added.");
         }
+    }
+
+    public Trip listAllTripsAndSelect() {
+        Trip trip = null;
+        List<Trip> trips = tripRepository.findByUserId(SessionContext.getUser().getId());
+
+        if (trips.isEmpty()) {
+            System.out.println("There are no trips available.");
+        }
+        else
+        {
+            trip = InputHandler.selectFromList(trips, "Select a trip:");
+        }
+
+        return trip;
     }
 
     public Trip listPlannedTripsAndSelect(TripType tripType) {
@@ -282,4 +301,29 @@ public class TripService {
         trip.getPackingList().remove(packingEntry);
         tripRepository.save(trip);
     }
+
+    public void copyPackingList(Trip sourceTrip, Trip targeTrip) {
+        List<PackingEntry> targetPackingEntries = targeTrip.getPackingList();
+        List<GearItem> retiredGear = new ArrayList<>();
+
+        for (PackingEntry packingEntry : sourceTrip.getPackingList()) {
+            GearItem gearItem = gearItemRepository.findById(packingEntry.getGearItemId()).orElse(null);
+            if (gearItem != null) {
+                if(gearItem.isRetired()) {
+                    retiredGear.add(gearItem);
+                }
+                else
+                {
+                    packingEntry.setGearName(gearItem.getName());
+                    packingEntry.setGearCategory(gearItem.getCategory());
+                    packingEntry.setPacked(false);
+                    targetPackingEntries.add(packingEntry);
+                }
+            }
+        }
+
+        sourceTrip.setPackingList(targetPackingEntries);
+        tripRepository.save(targeTrip);
+    }
+
 }

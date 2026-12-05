@@ -39,7 +39,9 @@ public class PackingListsMenu implements IMenu {
     }
 
     public void copyListFromAnotherTrip(){
-
+        Trip sourceTrip = tripService.listAllTripsAndSelect();
+        Trip targeTrip = tripService.listPlannedTripsAndSelect(TripType.NONE);
+        tripService.copyPackingList(sourceTrip, targeTrip);
     }
 
     public void removeGearFromTrip() {
