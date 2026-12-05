@@ -47,7 +47,7 @@ public class PackingListsMenu implements IMenu {
                 System.out.println("Please make a selection:");
                 int choice  = InputHandler.getIntegerInput();
 
-                tripService.markPackedUnpacked(trip, choice);
+                tripService.markPackedUnpacked(trip, packingEntry, choice, newStatus);
             }
         }
     }

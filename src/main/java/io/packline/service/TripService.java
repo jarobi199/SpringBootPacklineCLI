@@ -264,7 +264,17 @@ public class TripService {
         System.out.println("PACKING PROGRESS: " + trip.getPackingProgressMessage());
     }
 
-    public void markPackedUnpacked(Trip trip, int choice) {
-        
+    public void markPackedUnpacked(Trip trip, PackingEntry packingEntry, int choice, String newStatus) {
+        if (choice == 1) {
+            packingEntry.setPacked(!packingEntry.isPacked());
+            System.out.println("The packing entry has been marked as " + newStatus + "!");
+        }
+        else
+        {
+            trip.getPackingList().forEach(p -> p.setPacked(true));
+            System.out.println("The packing entries have been marked as packed!");
+        }
+
+        tripRepository.save(trip);
     }
 }
