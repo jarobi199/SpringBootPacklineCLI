@@ -160,6 +160,20 @@ public class TripService {
         tripRepository.save(backpackingTrip);
     }
 
+    public PackingEntry listPackingEntryAndSelect(Trip trip) {
+        PackingEntry packingEntry = null;
+        List<PackingEntry> packingList = trip.getPackingList();
+        if (packingList.isEmpty()) {
+            System.out.println("The packing list is empty.");
+        }
+        else
+        {
+            packingEntry = InputHandler.selectFromList(packingList, "Select a packing entry:");
+        }
+
+        return packingEntry;
+    }
+
     public ResupplyPoint listResupplyPointsAndSelect(BackpackingTrip backpackingTrip) {
         ResupplyPoint resupplyPoint = null;
         List<ResupplyPoint> resupplyPoints =backpackingTrip.getResupplyPoints();
@@ -168,7 +182,7 @@ public class TripService {
         }
         else
         {
-            resupplyPoint = InputHandler.selectFromList(backpackingTrip.getResupplyPoints(), "Select a resupply point:");
+            resupplyPoint = InputHandler.selectFromList(resupplyPoints, "Select a resupply point:");
         }
 
         return resupplyPoint;
@@ -248,6 +262,9 @@ public class TripService {
         System.out.println("TOTAL PACKED WEIGHT: " + trip.getTotalPackedWeightGrams() + "g");
         System.out.println("TOTAL CONSUMABLE WEIGHT: " + trip.getConsumableWeightGrams() + "g");
         System.out.println("PACKING PROGRESS: " + trip.getPackingProgressMessage());
-        //TODO: Add remaining totals here
+    }
+
+    public void markPackedUnpacked(Trip trip, int choice) {
+        
     }
 }

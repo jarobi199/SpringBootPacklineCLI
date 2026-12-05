@@ -3,6 +3,7 @@ package io.packline.menu;
 import io.packline.enums.TripType;
 import io.packline.interfaces.IMenu;
 import io.packline.model.GearItem;
+import io.packline.model.PackingEntry;
 import io.packline.model.Trip;
 import io.packline.service.GearItemService;
 import io.packline.service.TripService;
@@ -29,9 +30,26 @@ public class PackingListsMenu implements IMenu {
             switch (choice) {
                 case 1 -> viewPackingLists();
                 case 2 -> addGearToTrip();
+                case 4 -> markPackedUnpacked();
             }
         }
         while (choice != 0);
+    }
+
+    public void markPackedUnpacked() {
+        Trip trip = tripService.listTripsAndSelect(TripType.NONE);
+        if (trip != null) {
+            PackingEntry packingEntry = tripService.listPackingEntryAndSelect(trip);
+            if (packingEntry != null) {
+                String newStatus = packingEntry.isPacked() ? "unpacked" : "packed";
+                System.out.println("[1] Mark as " +  newStatus);
+                System.out.println("[2] Mark all packed");
+                System.out.println("Please make a selection:");
+                int choice  = InputHandler.getIntegerInput();
+
+                tripService.markPackedUnpacked(trip, choice);
+            }
+        }
     }
 
     public void viewPackingLists() {
