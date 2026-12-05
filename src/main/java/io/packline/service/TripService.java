@@ -302,8 +302,8 @@ public class TripService {
         tripRepository.save(trip);
     }
 
-    public void copyPackingList(Trip sourceTrip, Trip targeTrip) {
-        List<PackingEntry> targetPackingEntries = targeTrip.getPackingList();
+    public void copyPackingList(Trip sourceTrip, Trip targetTrip) {
+        List<PackingEntry> targetPackingEntries = targetTrip.getPackingList();
         List<GearItem> retiredGear = new ArrayList<>();
 
         for (PackingEntry packingEntry : sourceTrip.getPackingList()) {
@@ -311,6 +311,9 @@ public class TripService {
             if (gearItem != null) {
                 if(gearItem.isRetired()) {
                     retiredGear.add(gearItem);
+                }
+                else if(targetPackingEntries.stream().anyMatch(pe -> pe.getGearItemId().equals(gearItem.getId()))) {
+                    packingEntry.setQuantity(packingEntry.getQuantity() + 1);
                 }
                 else
                 {
@@ -322,8 +325,13 @@ public class TripService {
             }
         }
 
-        sourceTrip.setPackingList(targetPackingEntries);
-        tripRepository.save(targeTrip);
+        tripRepository.save(targetTrip);
+
+        if(!retiredGear.isEmpty())
+        {
+            System.out.println("| RETIRED GEAR |");
+            System.out.println(retiredGear);
+        }
     }
 
 }
