@@ -277,4 +277,9 @@ public class TripService {
 
         tripRepository.save(trip);
     }
+
+    public void removeGearFromTrip(Trip trip, PackingEntry packingEntry) {
+        trip.getPackingList().remove(packingEntry);
+        tripRepository.save(trip);
+    }
 }

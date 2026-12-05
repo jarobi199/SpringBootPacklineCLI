@@ -30,10 +30,26 @@ public class PackingListsMenu implements IMenu {
             switch (choice) {
                 case 1 -> viewPackingLists();
                 case 2 -> addGearToTrip();
+                case 3 -> removeGearFromTrip();
                 case 4 -> markPackedUnpacked();
             }
         }
         while (choice != 0);
+    }
+
+    public void removeGearFromTrip() {
+        Trip trip = tripService.listTripsAndSelect(TripType.NONE);
+        if (trip != null) {
+            PackingEntry packingEntry = tripService.listPackingEntryAndSelect(trip);
+            if (packingEntry != null) {
+                System.out.println("Are you sure you want to remove this packing entry? (Y/N):");
+                boolean answer = InputHandler.getBooleanInput();
+                if (answer) {
+                    tripService.removeGearFromTrip(trip, packingEntry);
+                    System.out.println("The  packing entry has been successfully removed from the trip!");
+                }
+            }
+        }
     }
 
     public void markPackedUnpacked() {
