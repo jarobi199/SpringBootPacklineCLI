@@ -334,4 +334,8 @@ public class TripService {
         }
     }
 
+    public void packWeightBreakdown(Trip trip) {
+        //PackWeightReport packWeightReport = new PackWeightReport(trip.getTotalBaseWeightGrams(), trip.getConsumableWeightGrams(), trip.getTotalPackedWeightGrams(), SessionContext.getUser().getBaseWeightLimitGrams());
+    }
+
 }
