@@ -65,6 +65,23 @@ public class GearItemService {
         gearItemRepository.save(gearItem);
     }
 
+
+    public void displayGearItems(List<GearItem> gearItems) {
+        Table gearTable = Clique.table(TableType.BOX_DRAW)
+                .headers(
+                        "[*blue, bold]NAME[/]",
+                        "[*blue, bold]BRAND[/]",
+                        "[*blue, bold]CATEGORY[/]",
+                        "[*blue, bold]WEIGHT (GRAMS)[/]",
+                        "[*blue, bold]CONSUMABLE[/]",
+                        "[*blue, bold]RETIRED[/]",
+                        "[*blue, bold]NOTES[/]"
+                );
+        gearItems.forEach(gearItem -> gearTable.row(gearItem.getName(), gearItem.getBrand(), gearItem.getCategory().name(), String.valueOf(gearItem.getWeightGrams()),
+                String.valueOf(gearItem.isConsumable()), String.valueOf(gearItem.isRetired()), gearItem.getNotes()));
+        gearTable.render();
+    }
+
     public void listAllGear() {
         List<GearItem> gearItems = gearItemRepository.findByUserId(SessionContext.getUser().getId());
 
@@ -73,20 +90,7 @@ public class GearItemService {
         }
         else
         {
-            System.out.println("| LIST OF GEAR |");
-            Table gearTable = Clique.table(TableType.BOX_DRAW)
-                    .headers(
-                            "[*blue, bold]NAME[/]",
-                            "[*blue, bold]BRAND[/]",
-                            "[*blue, bold]CATEGORY[/]",
-                            "[*blue, bold]WEIGHT (GRAMS)[/]",
-                            "[*blue, bold]CONSUMABLE[/]",
-                            "[*blue, bold]RETIRED[/]",
-                            "[*blue, bold]NOTES[/]"
-                    );
-            gearItems.forEach(gearItem -> gearTable.row(gearItem.getName(), gearItem.getBrand(), gearItem.getCategory().name(), String.valueOf(gearItem.getWeightGrams()),
-                    String.valueOf(gearItem.isConsumable()), String.valueOf(gearItem.isRetired()), gearItem.getNotes()));
-            gearTable.render();
+            displayGearItems(gearItems);
         }
     }
 

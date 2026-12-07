@@ -2,13 +2,9 @@ package io.packline.service;
 
 import io.packline.authentication.SessionContext;
 import io.packline.enums.GearCategory;
-import io.packline.model.HeaviestEntry;
-import io.packline.model.PackWeightReport;
-import io.packline.model.PackingEntry;
-import io.packline.model.Trip;
+import io.packline.model.*;
 import io.packline.repository.GearItemRepository;
 import io.packline.repository.TripRepository;
-import io.packline.util.BarChartUtil;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -17,11 +13,15 @@ import java.util.stream.Collectors;
 @Service
 public class ReportsService {
     private final GearItemRepository gearItemRepository;
+    private final GearItemService gearItemService;
     private final TripRepository tripRepository;
 
-    public ReportsService(GearItemRepository gearItemRepository, TripRepository tripRepository) {
+    private static final int GEAR_ITEM_LIMIT = 10;
+
+    public ReportsService(GearItemRepository gearItemRepository, TripRepository tripRepository, GearItemService gearItemService) {
         this.gearItemRepository = gearItemRepository;
         this.tripRepository = tripRepository;
+        this.gearItemService = gearItemService;
     }
 
     public void packWeightBreakdown(Trip trip) {
@@ -45,5 +45,23 @@ public class ReportsService {
 
         PackWeightReport packWeightReport = new PackWeightReport(trip.getTotalBaseWeightGrams(), trip.getConsumableWeightGrams(), trip.getTotalPackedWeightGrams(), weightByCategory, heaviest);
 
+    }
+
+    public void showHeaviestItems() {
+       List<GearItem> heaviestGearItems = gearItemRepository.findByUserIdAndRetiredFalse(SessionContext.getUser().getId()).stream()
+                .filter(item -> !item.isConsumable())
+                .sorted(Comparator.comparingInt(GearItem::getWeightGrams).reversed()
+                        .thenComparing(GearItem::getName))
+                .limit(GEAR_ITEM_LIMIT)
+                .toList();
+
+       if (heaviestGearItems.isEmpty()) {
+           System.out.println("No there are no gear items available.");
+       }
+       else
+       {
+           System.out.println("| TOP 10 HEAVIEST GEAR ITEMS |");
+           gearItemService.displayGearItems(heaviestGearItems);
+       }
     }
 }

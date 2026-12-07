@@ -26,9 +26,14 @@ public class ReportsMenu implements IMenu {
             choice = InputHandler.getIntegerInput();
             switch (choice) {
                 case 1 -> packWeightBreakdown();
+                case 3 -> showHeaviestItems();
             }
         }
         while (choice != 0);
+    }
+
+    public void showHeaviestItems() {
+        reportsService.showHeaviestItems();
     }
 
     public void packWeightBreakdown() {
