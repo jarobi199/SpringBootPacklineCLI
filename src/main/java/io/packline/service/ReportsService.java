@@ -1,7 +1,11 @@
 package io.packline.service;
 
+import io.github.kusoroadeolu.clique.Clique;
+import io.github.kusoroadeolu.clique.components.Table;
+import io.github.kusoroadeolu.clique.configuration.TableType;
 import io.packline.authentication.SessionContext;
 import io.packline.enums.GearCategory;
+import io.packline.enums.TripStatus;
 import io.packline.model.*;
 import io.packline.repository.GearItemRepository;
 import io.packline.repository.TripRepository;
@@ -64,4 +68,49 @@ public class ReportsService {
            gearItemService.displayGearItems(heaviestGearItems);
        }
     }
+
+    public void mostUsedGear() {
+        List<Trip> completed = tripRepository.findByUserIdAndStatus(SessionContext.getUser().getId(), TripStatus.COMPLETED).stream()
+                .sorted(Comparator.comparing(Trip::getTripDate))   // oldest first, so the newest snapshot name wins
+                .toList();
+
+        Map<String, Integer> tripCounts = new HashMap<>();
+        Map<String, String> latestNames = new HashMap<>();
+
+        for (Trip trip : completed) {
+            Set<String> countedThisTrip = new HashSet<>();
+            for (PackingEntry entry : trip.getPackingList()) {
+                String id = entry.getGearItemId();
+                if (countedThisTrip.add(id)) {
+                    tripCounts.merge(id, 1, Integer::sum);
+                }
+                latestNames.put(id, entry.getGearName());
+            }
+        }
+
+        List<GearUsageLine> usage = tripCounts.entrySet().stream()
+                .map(e -> new GearUsageLine(latestNames.get(e.getKey()), e.getValue()))
+                .sorted(Comparator.comparingInt(GearUsageLine::tripCount).reversed()
+                        .thenComparing(GearUsageLine::gearName))
+                .limit(GEAR_ITEM_LIMIT)
+                .toList();
+
+        if (usage.isEmpty()) {
+            System.out.println("No there are no gear items available.");
+        }
+        else
+        {
+            System.out.println("| TOP 10 MOST USED GEAR ITEMS |");
+            Table usedGearTable = Clique.table(TableType.BOX_DRAW)
+                    .headers(
+                            "[*blue, bold]GEAR NAME[/]",
+                            "[*blue, bold]TRIP COUNT[/]"
+                    );
+            usage.forEach(gearUsageLine -> {
+                usedGearTable.row(gearUsageLine.gearName(), String.valueOf(gearUsageLine.tripCount()));
+            });
+            usedGearTable.render();
+        }
+    }
+
 }

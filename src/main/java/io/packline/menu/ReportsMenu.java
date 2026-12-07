@@ -1,21 +1,27 @@
 package io.packline.menu;
 
 import io.packline.interfaces.IMenu;
+
 import io.packline.model.Trip;
+import io.packline.repository.TripRepository;
 import io.packline.service.ReportsService;
 import io.packline.service.TripService;
 import io.packline.util.InputHandler;
 import org.springframework.stereotype.Component;
+
+import java.util.*;
 
 @Component
 public class ReportsMenu implements IMenu {
 
     private final TripService tripService;
     private final ReportsService reportsService;
+    private final TripRepository tripRepository;
 
-    public ReportsMenu(TripService tripService, ReportsService reportsService) {
+    public ReportsMenu(TripService tripService, ReportsService reportsService, TripRepository tripRepository) {
         this.tripService = tripService;
         this.reportsService = reportsService;
+        this.tripRepository = tripRepository;
     }
 
     @Override
@@ -26,10 +32,15 @@ public class ReportsMenu implements IMenu {
             choice = InputHandler.getIntegerInput();
             switch (choice) {
                 case 1 -> packWeightBreakdown();
+                case 2 -> mostUsedGear();
                 case 3 -> showHeaviestItems();
             }
         }
         while (choice != 0);
+    }
+
+    public void mostUsedGear() {
+      reportsService.mostUsedGear();
     }
 
     public void showHeaviestItems() {
