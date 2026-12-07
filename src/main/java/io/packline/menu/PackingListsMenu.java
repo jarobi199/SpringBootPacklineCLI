@@ -78,7 +78,6 @@ public class PackingListsMenu implements IMenu {
     }
 
     public void viewPackingLists() {
-        //TODO: List only upcoming trips
         Trip trip = tripService.listPlannedTripsAndSelect(TripType.NONE);
         if (trip != null) {
             tripService.viewPackingList(trip);

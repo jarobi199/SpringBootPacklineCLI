@@ -2,7 +2,7 @@ package io.packline.menu;
 
 import io.packline.interfaces.IMenu;
 import io.packline.model.Trip;
-import io.packline.service.GearItemService;
+import io.packline.service.ReportsService;
 import io.packline.service.TripService;
 import io.packline.util.InputHandler;
 import org.springframework.stereotype.Component;
@@ -11,11 +11,11 @@ import org.springframework.stereotype.Component;
 public class ReportsMenu implements IMenu {
 
     private final TripService tripService;
-    private final GearItemService gearItemService;
+    private final ReportsService reportsService;
 
-    public ReportsMenu(TripService tripService, GearItemService gearItemService) {
+    public ReportsMenu(TripService tripService, ReportsService reportsService) {
         this.tripService = tripService;
-        this.gearItemService = gearItemService;
+        this.reportsService = reportsService;
     }
 
     @Override
@@ -34,7 +34,7 @@ public class ReportsMenu implements IMenu {
     public void packWeightBreakdown() {
         Trip trip = tripService.listAllTripsAndSelect();
         if (trip != null) {
-            tripService.packWeightBreakdown(trip);
+            reportsService.packWeightBreakdown(trip);
         }
     }
 
