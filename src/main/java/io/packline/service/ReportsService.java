@@ -9,6 +9,7 @@ import io.packline.enums.TripStatus;
 import io.packline.model.*;
 import io.packline.repository.GearItemRepository;
 import io.packline.repository.TripRepository;
+import io.packline.util.BarChartUtil;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -49,6 +50,36 @@ public class ReportsService {
 
         PackWeightReport packWeightReport = new PackWeightReport(trip.getTotalBaseWeightGrams(), trip.getConsumableWeightGrams(), trip.getTotalPackedWeightGrams(), weightByCategory, heaviest);
 
+        System.out.println("| PACK WEIGHT REPORT |");
+        Table packingWeightTable = Clique.table(TableType.BOX_DRAW)
+                .headers(
+                        "[*blue, bold]BASE WEIGHT[/]",
+                        "[*blue, bold]CONSUMABLE WEIGHT[/]",
+                        "[*blue, bold]TOTAL WEIGHT (GRAMS)[/]",
+                        "[*blue, bold]BASE WEIGHT LIMIT[/]"
+                );
+        packingWeightTable.row(String.valueOf(packWeightReport.baseWeightGrams()), String.valueOf(packWeightReport.consumableWeightGrams()), String.valueOf(packWeightReport.totalWeightGrams()), String.valueOf(SessionContext.getUser().getBaseWeightLimitGrams()));
+        packingWeightTable.render();
+
+        BarChartUtil.Builder barChart = BarChartUtil.builder().title("Weight By Gear Category");
+        for (Map.Entry<GearCategory, Integer> entry : packWeightReport.weightByCategory().entrySet()) {
+            barChart.bar(entry.getKey().name(), entry.getValue());
+        }
+        barChart.render();
+
+        System.out.println("| TOP 5 HEAVIEST ENTRIES |");
+        Table heaviestEntriesTable = Clique.table(TableType.BOX_DRAW)
+                .headers(
+                        "[*blue, bold]GEAR NAME[/]",
+                        "[*blue, bold]GEAR CATEGORY[/]",
+                        "[*blue, bold]QUANTITY[/]",
+                        "[*blue, bold]LINE WEIGHT (GRAMS)[/]",
+                        "[*blue, bold]CONSUMABLE?[/]"
+                );
+        for(HeaviestEntry heaviestEntry : packWeightReport.heaviestEntries()){
+            heaviestEntriesTable.row(heaviestEntry.gearName(), heaviestEntry.category().name(), String.valueOf(heaviestEntry.quantity()), String.valueOf(heaviestEntry.consumable()));
+        }
+        heaviestEntriesTable.render();
     }
 
     public void showHeaviestItems() {
