@@ -6,6 +6,7 @@ import io.github.kusoroadeolu.clique.configuration.TableType;
 import io.packline.authentication.SessionContext;
 import io.packline.enums.GearCategory;
 import io.packline.enums.TripStatus;
+import io.packline.enums.TripType;
 import io.packline.model.*;
 import io.packline.repository.GearItemRepository;
 import io.packline.repository.TripRepository;
@@ -144,4 +145,35 @@ public class ReportsService {
         }
     }
 
+    public void tripSummaryByType() {
+        List<TripTypeSummary> tripTypeSummaries = new ArrayList<>();
+        List<Trip> completedTrips = tripRepository.findByUserIdAndStatus(SessionContext.getUser().getId(), TripStatus.COMPLETED);
+
+        System.out.println("| TRIP SUMMARIES |");
+        Table tripSummaryTable = Clique.table(TableType.BOX_DRAW)
+                .headers(
+                        "[*blue, bold]TRIP TYPE[/]",
+                        "[*blue, bold]TRIP COUNT[/]",
+                        "[*blue, bold]TOTAL DISTANCE (KM)[/]",
+                        "[*blue, bold]TOTAL ELEVATION GAIN (M)[/]",
+                        "[*blue, bold]TOTAL NIGHTS)[/]"
+                );
+
+        for(TripType tripType : Arrays.stream(TripType.values()).filter(t -> !TripType.NONE.equals(t)).toList()) {
+            long tripCount = completedTrips.stream().filter(t -> tripType.equals(t.getTripType())).count();
+            double totalDistanceKm = completedTrips.stream().mapToDouble(Trip::getDistanceKm).sum();
+            int totalElevationGainM =  completedTrips.stream().mapToInt(Trip::getElevationGainM).sum();
+            int totalNights = 0;
+            if(tripType.equals(TripType.BACKPACKING)) {
+                totalNights =  completedTrips.stream().filter(t -> tripType.equals(t.getTripType())).map(BackpackingTrip.class::cast).mapToInt(BackpackingTrip::getNights).sum();
+            }
+            tripTypeSummaries.add(new TripTypeSummary(tripType, Math.toIntExact(tripCount), totalDistanceKm, totalElevationGainM, totalNights));
+        }
+
+        for (TripTypeSummary tripTypeSummary : tripTypeSummaries) {
+            tripSummaryTable.row(tripTypeSummary.type().name(), String.valueOf(tripTypeSummary.tripCount()), String.valueOf(tripTypeSummary.totalDistanceKm()), String.valueOf(tripTypeSummary.totalElevationGainM()), String.valueOf(tripTypeSummary.totalNights()));
+        }
+        tripSummaryTable.render();
+
+    }
 }

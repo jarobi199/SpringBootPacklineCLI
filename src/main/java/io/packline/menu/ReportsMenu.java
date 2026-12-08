@@ -34,9 +34,14 @@ public class ReportsMenu implements IMenu {
                 case 1 -> packWeightBreakdown();
                 case 2 -> mostUsedGear();
                 case 3 -> showHeaviestItems();
+                case 4 -> tripSummaryByType();
             }
         }
         while (choice != 0);
+    }
+
+    private void tripSummaryByType() {
+        reportsService.tripSummaryByType();
     }
 
     public void mostUsedGear() {
