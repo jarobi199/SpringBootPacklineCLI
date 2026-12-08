@@ -63,7 +63,7 @@ public class ReportsService {
 
         BarChartUtil.Builder barChart = BarChartUtil.builder().title("Weight By Gear Category");
         for (Map.Entry<GearCategory, Integer> entry : packWeightReport.weightByCategory().entrySet()) {
-            barChart.bar(entry.getKey().name(), entry.getValue());
+            barChart.bar(entry.getKey().name(), Double.valueOf(entry.getValue()), entry.getValue() + " grams");
         }
         barChart.render();
 
