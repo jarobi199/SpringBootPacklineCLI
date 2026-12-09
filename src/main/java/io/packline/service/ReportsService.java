@@ -78,7 +78,7 @@ public class ReportsService {
                         "[*blue, bold]CONSUMABLE?[/]"
                 );
         for(HeaviestEntry heaviestEntry : packWeightReport.heaviestEntries()){
-            heaviestEntriesTable.row(heaviestEntry.gearName(), heaviestEntry.category().name(), String.valueOf(heaviestEntry.quantity()), String.valueOf(heaviestEntry.consumable()));
+            heaviestEntriesTable.row(heaviestEntry.gearName(), heaviestEntry.category().name(), String.valueOf(heaviestEntry.quantity()), String.valueOf(heaviestEntry.lineWeightGrams()), String.valueOf(heaviestEntry.consumable()));
         }
         heaviestEntriesTable.render();
     }
@@ -156,13 +156,13 @@ public class ReportsService {
                         "[*blue, bold]TRIP COUNT[/]",
                         "[*blue, bold]TOTAL DISTANCE (KM)[/]",
                         "[*blue, bold]TOTAL ELEVATION GAIN (M)[/]",
-                        "[*blue, bold]TOTAL NIGHTS)[/]"
+                        "[*blue, bold]TOTAL NIGHTS[/]"
                 );
 
         for(TripType tripType : Arrays.stream(TripType.values()).filter(t -> !TripType.NONE.equals(t)).toList()) {
             long tripCount = completedTrips.stream().filter(t -> tripType.equals(t.getTripType())).count();
-            double totalDistanceKm = completedTrips.stream().mapToDouble(Trip::getDistanceKm).sum();
-            int totalElevationGainM =  completedTrips.stream().mapToInt(Trip::getElevationGainM).sum();
+            double totalDistanceKm = completedTrips.stream().filter(t -> tripType.equals(t.getTripType())).mapToDouble(Trip::getDistanceKm).sum();
+            int totalElevationGainM =  completedTrips.stream().filter(t -> tripType.equals(t.getTripType())).mapToInt(Trip::getElevationGainM).sum();
             int totalNights = 0;
             if(tripType.equals(TripType.BACKPACKING)) {
                 totalNights =  completedTrips.stream().filter(t -> tripType.equals(t.getTripType())).map(BackpackingTrip.class::cast).mapToInt(BackpackingTrip::getNights).sum();

@@ -87,7 +87,8 @@ public class TripService {
                         "[*blue, bold]ALERT[/]"
                 );
         trips.forEach(trip -> {
-            String alertMessage = LocalDate.now().isAfter(trip.getTripDate()) ? AlertManager.showWarning("The planned hiking date has already passed! Mark this trip as complete or canceled.") : "";
+            String alertMessage = LocalDate.now().isAfter(trip.getTripDate()) && (TripStatus.PLANNED.equals(trip.getStatus()))
+                    ? AlertManager.showWarning("The planned hiking date has already passed! Mark this trip as complete or canceled.") : "";
             tripTable.row(trip.getName(), trip.getTrailhead(), trip.getTripType().name(), trip.getTripDate().toString(), String.valueOf(trip.getDistanceKm()), trip.getStatus().name(), alertMessage);
         });
         tripTable.render();
