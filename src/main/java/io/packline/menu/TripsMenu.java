@@ -86,7 +86,7 @@ public class TripsMenu implements IMenu {
             BackpackingTrip backpackingTrip = (BackpackingTrip) trip;
             ResupplyPoint resupplyPoint = tripService.listResupplyPointsAndSelect(backpackingTrip);
             if (resupplyPoint != null) {
-                System.out.println("Are you sure you want this resupply point? (Y/N):");
+                System.out.println("Are you sure you want to delete this resupply point? (Y/N):");
                 boolean answer = InputHandler.getBooleanInput();
                 if(answer) {
                     tripService.removeResupplyPoint(backpackingTrip, resupplyPoint);
@@ -99,7 +99,7 @@ public class TripsMenu implements IMenu {
     public void addResupplyPoint() {
         Trip trip = tripService.listPlannedTripsAndSelect(TripType.BACKPACKING);
         if (trip != null) {
-            System.out.println("Please enter the trip name:");
+            System.out.println("Please enter the resupply point name:");
             String name = InputHandler.getStringInput();
             System.out.println("Please enter the trip distance in kilometers from the trailhead:");
             double distance = InputHandler.getDoubleInput();
@@ -121,6 +121,7 @@ public class TripsMenu implements IMenu {
 
     public void completeCancelTrip() {
         Trip trip = tripService.listPlannedTripsAndSelect(TripType.NONE);
+        TripStatus tripStatus = null;
         if (trip != null) {
             System.out.println("[1] Complete trip");
             System.out.println("[2] Cancel trip");
@@ -129,7 +130,13 @@ public class TripsMenu implements IMenu {
             System.out.println("Are you sure you want to execute this action? (Y/N):");
             boolean answer = InputHandler.getBooleanInput();
             if (answer) {
-                TripStatus tripStatus = (choice ==1) ? TripStatus.COMPLETED : TripStatus.CANCELLED;
+                if (choice == 1) {
+                    tripStatus = TripStatus.COMPLETED;
+                }
+                else  if (choice == 2) {
+                    tripStatus = TripStatus.CANCELLED;
+                }
+
                 tripService.completeOrCancel(trip, tripStatus);
                 System.out.println("The trip status has been changed to " + tripStatus + ".");
             }

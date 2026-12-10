@@ -43,7 +43,7 @@ public class ReportsService {
         List<HeaviestEntry> heaviest = trip.getPackingList().stream()
                 .map(e -> new HeaviestEntry(
                         e.getGearName(), e.getGearCategory(), e.getQuantity(),
-                        e.getWeightGrams() * e.getQuantity(), e.isConsumable()))
+                        e.getLineWeightGrams(), e.isConsumable()))
                 .sorted(Comparator.comparingInt(HeaviestEntry::lineWeightGrams).reversed()
                         .thenComparing(HeaviestEntry::gearName))
                 .limit(5)
@@ -92,7 +92,7 @@ public class ReportsService {
                 .toList();
 
        if (heaviestGearItems.isEmpty()) {
-           System.out.println("No there are no gear items available.");
+           System.out.println("There are no gear items available.");
        }
        else
        {
@@ -128,7 +128,7 @@ public class ReportsService {
                 .toList();
 
         if (usage.isEmpty()) {
-            System.out.println("No there are no gear items available.");
+            System.out.println("Gear is not being used.");
         }
         else
         {

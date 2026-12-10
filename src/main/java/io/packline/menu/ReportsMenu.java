@@ -16,12 +16,10 @@ public class ReportsMenu implements IMenu {
 
     private final TripService tripService;
     private final ReportsService reportsService;
-    private final TripRepository tripRepository;
 
-    public ReportsMenu(TripService tripService, ReportsService reportsService, TripRepository tripRepository) {
+    public ReportsMenu(TripService tripService, ReportsService reportsService) {
         this.tripService = tripService;
         this.reportsService = reportsService;
-        this.tripRepository = tripRepository;
     }
 
     @Override

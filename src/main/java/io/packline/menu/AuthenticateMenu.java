@@ -4,14 +4,16 @@ import io.packline.enums.Role;
 import io.packline.interfaces.IMenu;
 import io.packline.service.AuthenticationService;
 import io.packline.util.InputHandler;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
 public class AuthenticateMenu implements IMenu {
 
-    @Autowired
-    private AuthenticationService authenticationService;
+    private final AuthenticationService authenticationService;
+
+    public AuthenticateMenu(AuthenticationService authenticationService) {
+        this.authenticationService = authenticationService;
+    }
 
     @Override
     public void show() {

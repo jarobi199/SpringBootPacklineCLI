@@ -151,9 +151,6 @@ public class InputHandler {
         }
     }
 
-    public static String formatAsMoney(double value) {
-        return "$" + df.format(value);
-    }
 
     // ----------------------------------------------------------------
     // Helpers

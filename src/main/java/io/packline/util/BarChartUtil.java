@@ -175,7 +175,4 @@ public class BarChartUtil {
         }
     }
 
-    public static void main(String[] args) {
-        BarChartUtil.builder().valueFormat("%.1f").printRatioBar("Ratio", 3, 10);
-    }
 }

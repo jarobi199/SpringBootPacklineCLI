@@ -5,15 +5,18 @@ import io.packline.authentication.SessionContext;
 import io.packline.enums.Role;
 import io.packline.model.User;
 import io.packline.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
 @Service
 public class UserService {
-    @Autowired
-    private UserRepository userRepository;
+
+    private final UserRepository userRepository;
+
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
     public Optional<User> findUserByUsername(String username) {
         return userRepository.findByUsername(username);

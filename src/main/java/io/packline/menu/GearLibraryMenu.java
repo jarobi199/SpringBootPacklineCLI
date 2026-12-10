@@ -24,9 +24,8 @@ public class GearLibraryMenu implements IMenu {
             choice = InputHandler.getIntegerInput();
             switch (choice) {
                 case 1 -> listAllGear();
-                case 2 -> addEditGearItem(choice);
                 case 3 -> viewGearDetail();
-                case 4 -> addEditGearItem(choice);
+                case 2, 4 -> addEditGearItem(choice);
                 case 5 -> retireGearItem();
             }
         }

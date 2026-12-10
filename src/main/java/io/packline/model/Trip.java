@@ -134,22 +134,22 @@ public abstract class Trip implements Summarizable {
 
     public int getTotalPackedWeightGrams() {
         return packingList.stream()
-            .mapToInt(e -> e.getWeightGrams() * e.getQuantity())
-            .sum();
+                .mapToInt(PackingEntry::getLineWeightGrams)
+                .sum();
     }
 
     //Total base weight excludes consumables (food, fuel, water)
     public int getTotalBaseWeightGrams() {
         return packingList.stream()
-            .filter(e -> !e.isConsumable())
-            .mapToInt(e -> e.getWeightGrams() * e.getQuantity())
-            .sum();
+                .filter(e -> !e.isConsumable())
+                .mapToInt(PackingEntry::getLineWeightGrams)
+                .sum();
     }
 
     public int getConsumableWeightGrams() {
         return packingList.stream()
                 .filter(PackingEntry::isConsumable)
-                .mapToInt(e -> e.getWeightGrams() * e.getQuantity())
+                .mapToInt(PackingEntry::getLineWeightGrams)
                 .sum();
     }
 
@@ -164,7 +164,11 @@ public abstract class Trip implements Summarizable {
     }
 
     public String getPackingProgressMessage() {
-        return getPackingListCategories().size() + " of " + getRequiredGearCategories().size() + " gear items packed.";
+        return getNumberOfPackedGearItems()+ " of " + getRequiredGearCategories().size() + " gear items packed.";
+    }
+
+    public long getNumberOfPackedGearItems() {
+        return packingList.stream().filter(PackingEntry::isPacked).count();
     }
 
     @Override
