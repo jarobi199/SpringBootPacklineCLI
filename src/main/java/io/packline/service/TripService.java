@@ -279,7 +279,7 @@ public class TripService {
     public void viewPackingList(Trip trip) {
         displayPackingLists(trip.getPackingList());
         System.out.println("TOTAL BASE WEIGHT: " + trip.getTotalBaseWeightGrams() + "g");
-        System.out.println("TOTAL PACKED WEIGHT: " + trip.getTotalPackedWeightGrams() + "g");
+        System.out.println("TOTAL  WEIGHT: " + trip.getTotalWeightGrams() + "g");
         System.out.println("TOTAL CONSUMABLE WEIGHT: " + trip.getConsumableWeightGrams() + "g");
         System.out.println("PACKING PROGRESS: " + trip.getPackingProgressMessage());
     }

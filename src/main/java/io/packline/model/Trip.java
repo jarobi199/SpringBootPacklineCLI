@@ -132,7 +132,7 @@ public abstract class Trip implements Summarizable {
         return categories;
     }
 
-    public int getTotalPackedWeightGrams() {
+    public int getTotalWeightGrams() {
         return packingList.stream()
                 .mapToInt(PackingEntry::getLineWeightGrams)
                 .sum();

@@ -49,7 +49,7 @@ public class ReportsService {
                 .limit(5)
                 .toList();
 
-        PackWeightReport packWeightReport = new PackWeightReport(trip.getTotalBaseWeightGrams(), trip.getConsumableWeightGrams(), trip.getTotalPackedWeightGrams(), weightByCategory, heaviest);
+        PackWeightReport packWeightReport = new PackWeightReport(trip.getTotalBaseWeightGrams(), trip.getConsumableWeightGrams(), trip.getTotalWeightGrams(), weightByCategory, heaviest);
 
         System.out.println("| PACK WEIGHT REPORT |");
         Table packingWeightTable = Clique.table(TableType.BOX_DRAW)
