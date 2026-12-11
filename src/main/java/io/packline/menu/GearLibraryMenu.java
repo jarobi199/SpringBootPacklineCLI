@@ -50,6 +50,8 @@ public class GearLibraryMenu implements IMenu {
         System.out.println("Please enter the weight in grams:");
         int weightInGrams = InputHandler.getIntegerInput();
         boolean consumable = GearCategory.FOOD.equals(gearCategory);
+        System.out.println("Is this gear item consumable? (Y/N):");
+        consumable = InputHandler.getBooleanInput();
         System.out.println("Please enter the notes:");
         String notes = InputHandler.getStringInput();
 
