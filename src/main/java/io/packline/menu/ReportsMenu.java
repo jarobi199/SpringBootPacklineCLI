@@ -3,7 +3,6 @@ package io.packline.menu;
 import io.packline.interfaces.IMenu;
 
 import io.packline.model.Trip;
-import io.packline.repository.TripRepository;
 import io.packline.service.ReportsService;
 import io.packline.service.TripService;
 import io.packline.util.InputHandler;
