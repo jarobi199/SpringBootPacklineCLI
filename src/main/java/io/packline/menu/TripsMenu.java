@@ -113,7 +113,7 @@ public class TripsMenu implements IMenu {
     }
 
     public void viewTripDetail() {
-        Trip trip = tripService.listPlannedTripsAndSelect(TripType.NONE);
+        Trip trip = tripService.listAllTripsAndSelect();
         if (trip != null) {
             tripService.displayDetails(trip);
         }
@@ -133,7 +133,7 @@ public class TripsMenu implements IMenu {
                 if (choice == 1) {
                     tripStatus = TripStatus.COMPLETED;
                 }
-                else  if (choice == 2) {
+                else if (choice == 2) {
                     tripStatus = TripStatus.CANCELLED;
                 }
 
@@ -182,7 +182,22 @@ public class TripsMenu implements IMenu {
     }
 
     public void listAllTrips() {
-        tripService.displayAllTrips();
+        String value = null;
+        System.out.println("Please select a filter:");
+        System.out.println("[1] No filter");
+        System.out.println("[2] Filter by type");
+        System.out.println("[3] Filter by status");
+        int filter = InputHandler.getIntegerInput();
+        if (filter == 2) {
+            System.out.println("Please enter the type of trip that you would like to filter by (DAY_HIKE , BACKPACKING):");
+            value = InputHandler.getStringInput();
+        }
+        else if (filter == 3) {
+            System.out.println("Please enter the type of status that you would like to filter by (PLANNED, COMPLETED, CANCELLED):");
+            value = InputHandler.getStringInput();
+        }
+
+        tripService.displayAllTrips(filter, value);
     }
 
     public void printOptions() {

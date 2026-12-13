@@ -78,7 +78,7 @@ public class PackingListsMenu implements IMenu {
     }
 
     public void viewPackingLists() {
-        Trip trip = tripService.listPlannedTripsAndSelect(TripType.NONE);
+        Trip trip = tripService.listAllTripsAndSelect();
         if (trip != null) {
             tripService.viewPackingList(trip);
         }

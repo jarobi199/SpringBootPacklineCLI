@@ -63,8 +63,13 @@ public class SettingsMenu implements IMenu {
             System.out.println("Enter your role (ADMINISTRATOR, USER):");
             Role role = Role.valueOf(InputHandler.getStringInput().toUpperCase());
 
-            userService.addUser(fullName, username, password, role);
-            System.out.println("Your user has been added!");
+            if(userService.addUser(fullName, username, password, role)) {
+                System.out.println("Your user has been added!");
+            }
+            else
+            {
+                System.out.println("This user already exists and cannot be added!");
+            }
         }
     }
 
@@ -81,9 +86,13 @@ public class SettingsMenu implements IMenu {
     }
 
     public void changePassword() {
-        System.out .println("Enter the new password:");
-        String newPassword = InputHandler.getStringInput();
-        userService.changePassword(newPassword);
+        System.out.println("Are you sure that you want to change your password? (Y/N):");
+        boolean answer = InputHandler.getBooleanInput();
+        if(answer) {
+            System.out .println("Enter the new password:");
+            String newPassword = InputHandler.getStringInput();
+            userService.changePassword(newPassword);
+        }
     }
 
     public void printOptions() {
@@ -95,7 +104,7 @@ public class SettingsMenu implements IMenu {
             System.out.println("[4] Add user");
             System.out.println("[5] Delete user");
         }
-        System.out.println("[0] Exit");
+        System.out.println("[0] Back");
         System.out.println("Please make a selection:");
     }
 

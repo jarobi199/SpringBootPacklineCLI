@@ -19,6 +19,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class TripService {
@@ -63,8 +64,15 @@ public class TripService {
         }
     }
 
-    public void displayAllTrips() {
-      List<Trip> trips = tripRepository.findByUserId(SessionContext.getUser().getId());
+    public void displayAllTrips(int filter, String value) {
+        List<Trip> trips = new ArrayList<>();
+
+        switch (filter) {
+            case 1 -> trips = tripRepository.findByUserId(SessionContext.getUser().getId()).stream().sorted(Comparator.comparing(Trip::getTripDate).reversed()).toList();
+            case 2 -> trips = tripRepository.findByUserId(SessionContext.getUser().getId()).stream().filter(t -> t.getTripType().equals(TripType.valueOf(value))).sorted(Comparator.comparing(Trip::getTripDate).reversed()).toList();
+            case 3 -> trips = tripRepository.findByUserId(SessionContext.getUser().getId()).stream().filter(t -> t.getStatus().equals(TripStatus.valueOf(value))).sorted(Comparator.comparing(Trip::getTripDate).reversed()).toList();
+        }
+
       if (trips.isEmpty()) {
           System.out.println("No trips found");
       }
@@ -289,8 +297,7 @@ public class TripService {
             packingEntry.setPacked(!packingEntry.isPacked());
             System.out.println("The packing entry has been marked as " + newStatus + "!");
         }
-        else
-        {
+        else if (choice == 2) {
             trip.getPackingList().forEach(p -> p.setPacked(true));
             System.out.println("The packing entries have been marked as packed!");
         }
@@ -310,11 +317,12 @@ public class TripService {
         for (PackingEntry packingEntry : sourceTrip.getPackingList()) {
             GearItem gearItem = gearItemRepository.findById(packingEntry.getGearItemId()).orElse(null);
             if (gearItem != null) {
+                Optional<PackingEntry> existingPackingEntryOptional;
                 if(gearItem.isRetired()) {
                     retiredGear.add(gearItem);
                 }
-                else if(targetPackingEntries.stream().anyMatch(pe -> pe.getGearItemId().equals(gearItem.getId()))) {
-                    PackingEntry existingPackingEntry = targetPackingEntries.stream().filter(pe -> pe.getGearItemId().equals(gearItem.getId())).findFirst().orElse(null);
+                else if((existingPackingEntryOptional = targetPackingEntries.stream().filter(pe -> pe.getGearItemId().equals(gearItem.getId())).findFirst()).isPresent()) {
+                    PackingEntry existingPackingEntry = existingPackingEntryOptional.get();
                     existingPackingEntry.setQuantity(packingEntry.getQuantity() + 1);
                     existingPackingEntry.setGearName(gearItem.getName());
                     existingPackingEntry.setGearCategory(gearItem.getCategory());
@@ -338,7 +346,15 @@ public class TripService {
         if(!retiredGear.isEmpty())
         {
             System.out.println("| RETIRED GEAR |");
-            System.out.println(retiredGear);
+            System.out.println("| PACKING LIST |");
+            Table retiredGearTable = Clique.table(TableType.BOX_DRAW)
+                    .headers(
+                            "[*blue, bold]GEAR NAME[/]",
+                            "[*blue, bold]GEAR CATEGORY[/]"
+                    );
+            retiredGear.forEach(g -> retiredGearTable.row(g.getName(), g.getCategory().name()));
+            retiredGearTable.render();
+
         }
     }
 
