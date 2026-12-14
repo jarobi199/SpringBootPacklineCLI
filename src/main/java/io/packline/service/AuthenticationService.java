@@ -5,7 +5,6 @@ import io.packline.authentication.SessionContext;
 import io.packline.enums.Role;
 import io.packline.model.User;
 import io.packline.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
