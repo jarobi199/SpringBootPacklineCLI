@@ -65,12 +65,11 @@ public class TripService {
     }
 
     public void displayAllTrips(int filter, String value) {
-        List<Trip> trips = new ArrayList<>();
+        List<Trip> trips = tripRepository.findByUserId(SessionContext.getUser().getId()).stream().sorted(Comparator.comparing(Trip::getTripDate).reversed()).toList();
 
         switch (filter) {
-            case 1 -> trips = tripRepository.findByUserId(SessionContext.getUser().getId()).stream().sorted(Comparator.comparing(Trip::getTripDate).reversed()).toList();
-            case 2 -> trips = tripRepository.findByUserId(SessionContext.getUser().getId()).stream().filter(t -> t.getTripType().equals(TripType.valueOf(value))).sorted(Comparator.comparing(Trip::getTripDate).reversed()).toList();
-            case 3 -> trips = tripRepository.findByUserId(SessionContext.getUser().getId()).stream().filter(t -> t.getStatus().equals(TripStatus.valueOf(value))).sorted(Comparator.comparing(Trip::getTripDate).reversed()).toList();
+            case 2 -> trips = trips.stream().filter(t -> t.getTripType().equals(TripType.valueOf(value))).toList();
+            case 3 -> trips = trips.stream().filter(t -> t.getStatus().equals(TripStatus.valueOf(value))).toList();
         }
 
       if (trips.isEmpty()) {
@@ -106,11 +105,11 @@ public class TripService {
         if(validateTrip(tripDate, distance, 1)) {
             DayHike dayHike = new DayHike(SessionContext.getUser().getId(), name, trailhead, tripDate, distance, elevation, TripStatus.PLANNED, notes, estimatedHours, trailDifficulty);
             tripRepository.save(dayHike);
-            System.out.println("The daily hike trip has been added successfully!");
+            System.out.println("The day hike trip has been added successfully!");
         }
         else
         {
-            System.out.println("The daily hike trip is invalid and could not be added.");
+            System.out.println("The day hike trip is invalid and could not be added.");
         }
     }
 
@@ -287,7 +286,7 @@ public class TripService {
     public void viewPackingList(Trip trip) {
         displayPackingLists(trip.getPackingList());
         System.out.println("TOTAL BASE WEIGHT: " + trip.getTotalBaseWeightGrams() + "g");
-        System.out.println("TOTAL  WEIGHT: " + trip.getTotalWeightGrams() + "g");
+        System.out.println("TOTAL WEIGHT: " + trip.getTotalWeightGrams() + "g");
         System.out.println("TOTAL CONSUMABLE WEIGHT: " + trip.getConsumableWeightGrams() + "g");
         System.out.println("PACKING PROGRESS: " + trip.getPackingProgressMessage());
     }

@@ -128,7 +128,7 @@ public class ReportsService {
                 .toList();
 
         if (usage.isEmpty()) {
-            System.out.println("Gear is not being used.");
+            System.out.println("There are no gear items available.");
         }
         else
         {

@@ -13,8 +13,11 @@ import java.util.Optional;
 @Service
 public class AuthenticationService {
 
-    @Autowired
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
+
+    public AuthenticationService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
     public boolean authenticate(String username, String passwordCandidate) {
         boolean authenticated = false;
