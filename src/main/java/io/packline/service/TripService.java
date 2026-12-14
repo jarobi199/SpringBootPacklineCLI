@@ -323,18 +323,18 @@ public class TripService {
                 }
                 else if((existingPackingEntryOptional = targetPackingEntries.stream().filter(pe -> pe.getGearItemId().equals(gearItem.getId())).findFirst()).isPresent()) {
                     PackingEntry existingPackingEntry = existingPackingEntryOptional.get();
-                    existingPackingEntry.setQuantity(packingEntry.getQuantity() + 1);
+                    existingPackingEntry.setQuantity(existingPackingEntry.getQuantity() + packingEntry.getQuantity());
                     existingPackingEntry.setGearName(gearItem.getName());
                     existingPackingEntry.setGearCategory(gearItem.getCategory());
-                    existingPackingEntry.setWeightGrams(packingEntry.getWeightGrams());
-                    existingPackingEntry.setConsumable(packingEntry.isConsumable());
+                    existingPackingEntry.setWeightGrams(gearItem.getWeightGrams());
+                    existingPackingEntry.setConsumable(gearItem.isConsumable());
                 }
                 else
                 {
                     packingEntry.setGearName(gearItem.getName());
                     packingEntry.setGearCategory(gearItem.getCategory());
-                    packingEntry.setWeightGrams(packingEntry.getWeightGrams());
-                    packingEntry.setConsumable(packingEntry.isConsumable());
+                    packingEntry.setWeightGrams(gearItem.getWeightGrams());
+                    packingEntry.setConsumable(gearItem.isConsumable());
                     packingEntry.setPacked(false);
                     targetPackingEntries.add(packingEntry);
                 }

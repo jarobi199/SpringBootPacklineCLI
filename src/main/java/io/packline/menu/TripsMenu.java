@@ -127,6 +127,11 @@ public class TripsMenu implements IMenu {
             System.out.println("[2] Cancel trip");
             int choice = InputHandler.getIntegerInput();
 
+            if (choice != 1 && choice != 2) {
+                System.out.println("Invalid selection.");
+                return;
+            }
+
             System.out.println("Are you sure you want to execute this action? (Y/N):");
             boolean answer = InputHandler.getBooleanInput();
             if (answer) {
