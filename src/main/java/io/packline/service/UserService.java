@@ -4,6 +4,8 @@ import io.packline.authentication.PasswordEncryptor;
 import io.packline.authentication.SessionContext;
 import io.packline.enums.Role;
 import io.packline.model.User;
+import io.packline.repository.GearItemRepository;
+import io.packline.repository.TripRepository;
 import io.packline.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
@@ -12,10 +14,14 @@ import java.util.Optional;
 @Service
 public class UserService {
 
+    private final TripRepository tripRepository;
+    private final GearItemRepository gearItemRepository;
     private final UserRepository userRepository;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository,  TripRepository tripRepository,  GearItemRepository gearItemRepository) {
         this.userRepository = userRepository;
+        this.tripRepository = tripRepository;
+        this.gearItemRepository = gearItemRepository;
     }
 
     public Optional<User> findUserByUsername(String username) {
@@ -53,10 +59,19 @@ public class UserService {
 
     public void deleteUser(String username) {
         Optional<User> toDelete = userRepository.findByUsername(username);
-        toDelete.ifPresent(user -> {
+
+        if(toDelete.isPresent()) {
+            User user = toDelete.get();
+            tripRepository.deleteAll(tripRepository.findByUserId(user.getId()));
+            gearItemRepository.deleteAll(gearItemRepository.findByUserId(user.getId()));
             userRepository.delete(user);
             System.out.println("User " + username + " has been deleted!");
-        });
+        }
+        else
+        {
+            System.out.println("User not found!");
+        }
+
     }
 
     public void setBaseWeightLimit(int baseLimit) {
