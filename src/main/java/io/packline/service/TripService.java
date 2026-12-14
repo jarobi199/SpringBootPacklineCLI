@@ -346,7 +346,6 @@ public class TripService {
         if(!retiredGear.isEmpty())
         {
             System.out.println("| RETIRED GEAR |");
-            System.out.println("| PACKING LIST |");
             Table retiredGearTable = Clique.table(TableType.BOX_DRAW)
                     .headers(
                             "[*blue, bold]GEAR NAME[/]",
