@@ -650,16 +650,17 @@ PLANNED
 
 # --- TEST 16: Settings: password round trip, add user, delete user
 6
-# Change password: answer N first (nothing changes), then change it to temp-pass-1 and straight back to password.
+# Change password: each attempt asks for the current password, the new password, then the new password again.
+# First change password -> temp-pass-1, then straight back to password.
 1
-N
-1
-Y
+password
+temp-pass-1
 temp-pass-1
 1
-Y
+temp-pass-1
 password
-# Expect "Your password has been changed!" twice (the N answer prints nothing).
+password
+# Expect "Your password has been changed!" twice.
 # Add a USER account, then delete it. Expect "Your user has been added!" then "User thiker has been deleted!".
 4
 Test Hiker
