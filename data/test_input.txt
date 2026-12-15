@@ -1,0 +1,676 @@
+# =====================================================================
+# PackLine - test_input.txt
+# =====================================================================
+# SETUP (read before running)
+#  1. In InputHandler.java set DEBUG = true (it is static final false).
+#  2. Save this file as data/test_input.txt (path is relative to the
+#     directory you launch the app from, normally the project root).
+#  3. Start with an EMPTY MongoDB database that contains only the
+#     seeded user dstucky / password (role ADMINISTRATOR). initialize()
+#     is never called by the app, so create that user yourself first.
+#     The app now shows a login prompt, so the first two input lines
+#     are the username and password. If either is wrong the login loop
+#     re-prompts and swallows the lines that follow.
+#     The data persists between runs - drop the collections before each run.
+#  4. DEBUG_DELAY_MS is 2000 ms per input line. Lower it to about 250
+#     for a quick run (the file has roughly 535 input lines).
+#  5. Trip dates are in 2027 and Plan trip needs today-or-later.
+#     If you run this after those dates, shift every date forward.
+#  6. Lists are numbered in the order MongoDB returns documents, which
+#     is insertion order on a fresh collection. The numbers below rely on it.
+#  7. Blank lines and # lines are ignored, so no answer here is empty.
+#  8. Only valid inputs are used. The step header lines (hash, three
+#     dashes, the word TEST, a number) bump the [DEBUG - STEP #] counter
+#     shown in the console, so each console line tells you which test is running.
+#  9. TEST 16 changes the dstucky password and changes it back. If you
+#     stop the run between those two steps the password stays temp-pass-1,
+#     the login at the top of this file will fail and the loop will eat the
+#     lines after it - reset the password to "password" in MongoDB first.
+# =====================================================================
+# Main menu: 1 Trips  2 Gear  3 Packing  4 Reports  5 Alerts  6 Settings  0 Exit
+
+# --- TEST 1: Log in as the seeded administrator
+# Expect: username prompt, password prompt, then "You have successfully logged in with the username: dstucky!"
+dstucky
+password
+
+# --- TEST 2: Empty state - nothing created yet
+# Expect: empty-state messages (No trips found / There are no ... available / No alerts found), no errors.
+# Trip summary by type has no empty message - it prints a table of zeros.
+2
+1
+3
+0
+1
+1
+1
+2
+4
+0
+3
+1
+0
+4
+1
+2
+3
+4
+0
+5
+1
+0
+
+# --- TEST 3: Add 17 gear items (FOOD items skip the consumable prompt)
+# Expect: "The gear item has been successfully added!" x17, then a table of 17 items.
+2
+2
+Exos 58 Pack
+Osprey
+PACK
+1180
+N
+Main backpack
+2
+Copper Spur UL2 Tent
+Big Agnes
+SHELTER
+1360
+N
+Two person tent
+2
+Disco 15 Sleeping Bag
+Nemo
+SLEEP_SYSTEM
+1020
+N
+Down bag
+2
+Squeeze Water Filter
+Sawyer
+WATER_TREATMENT
+85
+N
+Inline filter
+2
+Spot Headlamp
+Black Diamond
+LIGHTING
+86
+N
+Rechargeable
+2
+Flash Stove
+Jetboil
+COOKING
+371
+N
+Integrated stove
+2
+Dehydrated Meals 3 Day
+Mountain House
+FOOD
+1500
+Food is consumable automatically
+2
+Nalgene Bottle 1L
+Nalgene
+HYDRATION
+180
+N
+Wide mouth
+2
+eTrex 32x GPS
+Garmin
+NAVIGATION
+150
+N
+Handheld GPS
+2
+First Aid Kit
+Adventure Medical
+FIRST_AID
+200
+N
+Weekend kit
+2
+inReach Mini 2
+Garmin
+EMERGENCY
+100
+N
+Satellite messenger
+2
+Sun Hat And Sunscreen Set
+Outdoor Research
+SUN_PROTECTION
+120
+N
+Hat plus sunscreen
+2
+IsoPro Fuel Canister
+MSR
+COOKING
+220
+Y
+Consumable non-food item (answers Y)
+2
+Trail Snack Bars
+Clif
+FOOD
+400
+Day hike food
+2
+Old Synthetic Sleeping Bag
+Marmot
+SLEEP_SYSTEM
+1540
+N
+Will be retired later
+2
+Cast Iron Skillet
+Lodge
+COOKING
+1800
+N
+Deliberately heavy
+2
+Torrentshell Rain Jacket
+Patagonia
+CLOTHING
+280
+N
+Clothing is not a required category
+1
+0
+
+# --- TEST 4: Plan 7 trips, then list all / upcoming / filter by type
+# Expect: "...trip has been added successfully!" x7 (dates are valid).
+1
+3
+DAY_HIKE
+Summit Loop
+Eagle Rock Trailhead
+2027-05-15
+9.5
+480
+Popular summit loop
+4
+MODERATE
+3
+BACKPACKING
+Pine Ridge Loop
+Pine Ridge Gate
+2027-06-12
+58
+1200
+Three night loop
+3
+3
+BACKPACKING
+Ridgeline Traverse
+Ridgeline South Entrance
+2027-07-10
+160
+3400
+Week long traverse
+7
+3
+BACKPACKING
+Lakeshore Weekend
+Lakeshore Parking Area
+2027-04-10
+32
+600
+Easy weekend trip
+2
+3
+DAY_HIKE
+Fire Road Out-and-Back
+Fire Road Gate
+2027-04-24
+12
+250
+Short out and back
+3
+EASY
+3
+DAY_HIKE
+Rainy Ridge Walk
+Rainy Ridge Lot
+2027-05-01
+6
+150
+Weather dependent
+2
+EASY
+3
+BACKPACKING
+Highland Long Haul
+Highland Start Post
+2027-09-05
+270
+5200
+Two week expedition
+14
+# List all trips, no filter. Expect 7 rows, newest date first, no ALERT text.
+1
+1
+# List upcoming trips. Expect 7 rows sorted by date, PACKING PROGRESS shows "0 of 0 gear items packed."
+2
+# List all trips filtered by type DAY_HIKE. Expect 3 rows.
+1
+2
+DAY_HIKE
+0
+
+# --- TEST 5: View trip detail and edit a trip
+1
+# View detail of Ridgeline Traverse. Expect trip fields and "There are no packings lists in this trip."
+4
+3
+# Edit Summit Loop: date 2027-05-16, 10.2 km, 500 m, 5 hours, HARD. Expect no output message.
+5
+1
+Summit Loop
+North Gate Trailhead
+2027-05-16
+10.2
+500
+Popular summit loop edited
+5
+HARD
+# List all trips again to confirm the edit.
+1
+1
+0
+
+# --- TEST 6: Resupply points: add, order by distance, remove
+1
+# Pine Ridge Loop: add Ridge Lodge at 24 km, add Temporary Cache at 40 km, then remove the cache.
+6
+1
+Ridge Lodge
+24
+Lodge with a small store
+6
+1
+Temporary Cache
+40
+Hidden food cache
+7
+1
+2
+Y
+# Expect: "...added!" x2, then "The resupply point has been removed successfully!"
+6
+2
+Mile 30 Trail Town
+30
+Grocery and post office
+6
+4
+Depot A
+125
+First mail drop
+6
+4
+Depot B
+265
+Second mail drop
+# View detail of Highland Long Haul. Expect Depot A (125.0 km) listed before Depot B (265.0 km).
+4
+7
+0
+
+# --- TEST 7: Packing lists: add gear, copy, remove, quantity merging
+3
+# Build Ridgeline Traverse (full list, 12 entries). Expect "...added successfully to the trip!" x12.
+2
+3
+1
+1
+2
+3
+2
+1
+2
+3
+3
+1
+2
+3
+4
+1
+2
+3
+5
+1
+2
+3
+6
+1
+2
+3
+7
+2
+2
+3
+8
+1
+2
+3
+9
+1
+2
+3
+10
+1
+2
+3
+11
+1
+2
+3
+13
+2
+# View it. Expect TOTAL BASE WEIGHT 4732g, TOTAL WEIGHT 8172g, TOTAL CONSUMABLE WEIGHT 3440g, PACKING PROGRESS "0 of 12 gear items packed."
+1
+3
+# Pine Ridge Loop: copy the Ridgeline list, remove the filter and headlamp, add the skillet.
+5
+3
+2
+3
+2
+4
+Y
+3
+2
+4
+Y
+2
+2
+16
+1
+# Pine Ridge now: base 6361g, consumable 3440g, total 9801g; missing WATER_TREATMENT and LIGHTING.
+# Lakeshore Weekend: copy the Ridgeline list, swap the new sleeping bag for the old one.
+5
+3
+4
+3
+4
+3
+Y
+2
+4
+15
+1
+# Highland Long Haul: copy the Ridgeline list (12 entries).
+5
+3
+7
+# Summit Loop: bottle, GPS, first aid, 2 snack bars, rain jacket. Deliberately NO sun protection.
+2
+1
+8
+1
+2
+1
+9
+1
+2
+1
+10
+1
+2
+1
+14
+2
+2
+1
+17
+1
+# Fire Road Out-and-Back: complete day hike list (5 entries).
+2
+5
+8
+1
+2
+5
+9
+1
+2
+5
+10
+1
+2
+5
+12
+1
+2
+5
+14
+1
+# Rainy Ridge Walk: just the bottle for now (used to test quantity merging in TEST 8).
+2
+6
+8
+1
+0
+
+# --- TEST 8: Gear edit does not change existing snapshots; copy refreshes them
+2
+# Edit gear item "Sun Hat And Sunscreen Set": rename to "...Kit", weight 120 -> 130 g.
+# Expect: "The gear item has been successfully edited!"
+4
+12
+Sun Hat And Sunscreen Kit
+Outdoor Research
+SUN_PROTECTION
+130
+N
+Updated kit
+# View detail of the bottle. Expect gear fields plus a TRIPS table listing every trip that carries it.
+3
+8
+0
+3
+# View Fire Road list: Expect the sun item still shows the OLD name and 120 g (snapshot unchanged).
+1
+5
+# Copy Fire Road -> Rainy Ridge Walk. Expect bottle quantity 1+1 = 2, new entries added, sun item refreshed to the NEW name and 130 g.
+5
+5
+6
+# View Rainy Ridge Walk to confirm.
+1
+6
+0
+
+# --- TEST 9: Packed checklist and packing progress
+3
+# Summit Loop: mark the first entry (bottle) packed. Expect "...marked as packed!"
+4
+1
+1
+1
+# Lakeshore Weekend: mark all packed.
+4
+4
+1
+2
+# Summit Loop progress: "1 of 5 gear items packed." Lakeshore progress: "12 of 12 gear items packed."
+1
+1
+1
+4
+0
+1
+# List upcoming trips: PACKING PROGRESS column should reflect packed entries over entries.
+2
+0
+
+# --- TEST 10: Alerts at default limits (9,000 g base weight, 120 km resupply gap)
+5
+# View all alerts.
+# Expect alert: Summit Loop | Gear Gap | Missing: [SUN_PROTECTION]
+# Expect alert: Pine Ridge Loop | Gear Gap | Missing: [WATER_TREATMENT, LIGHTING]
+# Expect alert: Ridgeline Traverse | Resupply Gap | longest gap is between Mile 30 Trail Town and the end with a length of 130.0 km.
+# Expect alert: Highland Long Haul | Resupply Gap | longest gap is between Depot A and Depot B with a length of 140.0 km.
+1
+# Highland Long Haul has gaps of 125, 140 and 5 km. The alert must name the LONGEST one:
+# "...between Depot A and Depot B with a length of 140.0 km." (not the 125.0 km gap from the start).
+# Gear gap alerts only.
+2
+# Pack weight alerts only. Expect "No alerts found." (Pine Ridge base is under 9,000 g right now).
+3
+# Resupply gap alerts only. Expect Ridgeline Traverse (130.0 km, Mile 30 Trail Town to the end) and Highland Long Haul (140.0 km).
+4
+# Check single trip: Summit Loop. Expect Gear Gap - Missing: [SUN_PROTECTION].
+5
+1
+0
+# Fix Summit Loop by adding the sun kit, then re-check it. Expect "No alerts found."
+3
+2
+1
+12
+1
+0
+5
+5
+1
+0
+
+# --- TEST 11: Complete and cancel trips, then filter by status
+1
+# Complete Lakeshore Weekend and Fire Road Out-and-Back, cancel Rainy Ridge Walk (planned list numbers shift after each change).
+8
+4
+1
+Y
+8
+4
+1
+Y
+8
+4
+2
+Y
+# Expect: "The trip status has been changed to COMPLETED." x2 and "...CANCELLED."
+# Filter by status COMPLETED (2 rows), CANCELLED (1 row), PLANNED (4 rows). No "date passed" warning anywhere.
+1
+3
+COMPLETED
+1
+3
+CANCELLED
+1
+3
+PLANNED
+# List upcoming: only the 4 planned trips remain.
+2
+0
+
+# --- TEST 12: Reports on completed data
+4
+# Pack weight breakdown for Lakeshore Weekend (a completed trip). Expect base 5252g, consumable 3440g, total 8692g,
+# category bar chart heaviest first (FOOD 3,000 g on top) and top 5 entries: meals, old sleeping bag, tent, pack, fuel (5 columns).
+1
+4
+# Most-used gear: bottle, GPS and first aid kit appear on both completed trips (count 2); everything else 1.
+2
+# Heaviest items (non-retired, non-consumable): old sleeping bag 1,540 g should still be listed.
+3
+# Trip summary by type: DAY_HIKE 1 trip / 12.0 km / 250 m / 0 nights; BACKPACKING 1 trip / 32.0 km / 600 m / 2 nights.
+# Distances must be per type, not combined.
+4
+0
+
+# --- TEST 13: Retire gear, then copy a list that contains retired gear
+2
+# Retire the old sleeping bag. Expect "The gear item has been retired successfully!"
+5
+15
+# List all gear: the bag now shows RETIRED = true.
+1
+0
+4
+# Heaviest items again: the retired bag must be gone.
+3
+0
+3
+# Copy Lakeshore Weekend -> Pine Ridge Loop. Expect an extra RETIRED GEAR table naming the old sleeping bag.
+# Pine Ridge quantities merge (pack 2, tent 2, stove 2, meals 4, bottle 2, GPS 2, first aid 2, inReach 2, fuel 4); filter and headlamp are added.
+5
+4
+2
+# View Pine Ridge Loop to confirm.
+1
+2
+# Expect TOTAL BASE WEIGHT 10073g, TOTAL CONSUMABLE WEIGHT 6880g, TOTAL WEIGHT 16953g.
+0
+
+# --- TEST 14: Alerts after the copy: Pine Ridge is now overweight
+5
+# Pack weight alerts. Expect Pine Ridge Loop only, over the 9,000 g limit.
+# Expect alert: Pine Ridge Loop | Pack Weight | Base weight 10,073 g exceeds limit of 9,000 g by 1,073 g
+3
+# View all alerts: pack weight (Pine Ridge) plus the two resupply gaps. Gear gaps are all fixed.
+# Expect alert: Pine Ridge Loop | Pack Weight | Base weight 10,073 g exceeds limit of 9,000 g by 1,073 g
+# Expect alert: Ridgeline Traverse | Resupply Gap | longest gap is between Mile 30 Trail Town and the end with a length of 130.0 km.
+# Expect alert: Highland Long Haul | Resupply Gap | longest gap is between Depot A and Depot B with a length of 140.0 km.
+1
+0
+
+# --- TEST 15: Settings change what alerts report, then restore the defaults
+6
+# Base weight limit 12000 g and max resupply gap 160 km.
+2
+12000
+3
+160
+0
+5
+# View all alerts. Expect "No alerts found." (everything is now within the relaxed limits).
+# Expect: "No alerts found."
+1
+0
+6
+# Restore the defaults: 9000 g and 120 km.
+2
+9000
+3
+120
+0
+5
+# View all alerts. The Pine Ridge pack weight and two resupply gap alerts return.
+1
+0
+
+# --- TEST 16: Settings: password round trip, add user, delete user
+6
+# Change password: answer N first (nothing changes), then change it to temp-pass-1 and straight back to password.
+1
+N
+1
+Y
+temp-pass-1
+1
+Y
+password
+# Expect "Your password has been changed!" twice (the N answer prints nothing).
+# Add a USER account, then delete it. Expect "Your user has been added!" then "User thiker has been deleted!".
+4
+Test Hiker
+thiker
+hikerpass
+USER
+5
+thiker
+Y
+0
+
+# --- TEST 17: Exit
+# Expect "Goodbye!" and a clean shutdown.
+0
