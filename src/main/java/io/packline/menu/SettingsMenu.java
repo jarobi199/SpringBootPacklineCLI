@@ -86,13 +86,21 @@ public class SettingsMenu implements IMenu {
     }
 
     public void changePassword() {
-        System.out.println("Are you sure that you want to change your password? (Y/N):");
-        boolean answer = InputHandler.getBooleanInput();
-        if(answer) {
-            System.out .println("Enter the new password:");
-            String newPassword = InputHandler.getStringInput();
-            userService.changePassword(newPassword);
+        System.out.println("Enter your current password:");
+        String currentPassword = InputHandler.getStringInput();
+        System.out.println("Enter the new password:");
+        String newPassword = InputHandler.getStringInput();
+        System.out.println("Confirm the new password:");
+        String confirmPassword = InputHandler.getStringInput();
+
+        if (!newPassword.equals(confirmPassword)) {
+            System.out.println("The passwords do not match. Your password was not changed.");
         }
+        else
+        {
+            userService.changePassword(currentPassword, newPassword);
+        }
+
     }
 
     public void printOptions() {

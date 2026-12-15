@@ -28,22 +28,21 @@ public class UserService {
         return userRepository.findByUsername(username);
     }
 
-    public void saveUser(User user) {
-        userRepository.save(user);
-    }
+    public void changePassword(String currentPassword, String newPassword) {
+        User user = SessionContext.getUser();
 
-    public void changePassword(String newPassword) {
-        if(!PasswordEncryptor.authenticate(newPassword, SessionContext.getUser().getPassword())) {
-            String encodedPassword = PasswordEncryptor.encrypt(newPassword);
-            SessionContext.getUser().setPassword(encodedPassword);
-            userRepository.save(SessionContext.getUser());
-            System.out.println("Your password has been changed!");
+        if (!PasswordEncryptor.authenticate(currentPassword, user.getPassword())) {
+            System.out.println("Your current password is incorrect. Your password was not changed.");
+        }
+        else if (newPassword.equals(currentPassword)) {
+            System.out.println("The new password must be different from your current password.");
         }
         else
         {
-            System.out.println("This password already exists!");
+            user.setPassword(PasswordEncryptor.encrypt(newPassword));
+            userRepository.save(user);
+            System.out.println("Your password has been changed!");
         }
-
     }
 
     public boolean addUser(String fullName, String username, String password, Role role) {
